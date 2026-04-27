@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find c:UsersUserDesktopAceChemotherapyDrupChemotherapy_MRAssets -name *.prefab)",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/User/Desktop/Ace/ChemotherapyDrup/Chemotherapy_MR/Assets/Ace/Scripts/**)",
+      "Bash(done)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\User\\Desktop\\Ace\\ChemotherapyDrup\\Chemotherapy_MR\\Assets\\Ace\\Scripts",
+      "c:\\Users\\User\\.claude\\projects\\c--Users-User-Desktop-Ace-ChemotherapyDrup\\memory"
+    ]
+  }
+}

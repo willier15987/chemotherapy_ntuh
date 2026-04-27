@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:claudelog.com)",
+      "Bash(uv --version)",
+      "Bash(claude mcp:*)",
+      "Bash(uvx blender-mcp:*)",
+      "Read(//c/Users/User/.claude/**)",
+      "Read(//c/Users/User/AppData/Roaming/Claude/**)",
+      "Read(//c/Users/User/AppData/Roaming/**)",
+      "Bash(uvx --version)",
+      "Read(//c/Program Files/Blender Foundation//**)",
+      "Read(//c/Program Files/Blender Foundation/**)",
+      "Bash(python -m json.tool)",
+      "Read(//c/Users/User/**)",
+      "Bash(python -c \":*)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\User\\.claude\\projects\\c--Users-User-Desktop-Ace-ChemotherapyDrup-Models\\memory"
+    ]
+  }
+}
