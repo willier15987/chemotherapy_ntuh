@@ -1,0 +1,70 @@
+[
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\3a4af5c67ca04b2986fc33b4d9c42809.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\SpillKit.glb",
+    "original_triangles": 3226,
+    "triangles": 3226,
+    "mesh_objects": 5,
+    "max_texture_size": 2048,
+    "file_bytes": 180696
+  },
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\6af7bc4f82244f8ca0c019c370d3b515.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\WarningSign.glb",
+    "original_triangles": 2592,
+    "triangles": 2592,
+    "mesh_objects": 1,
+    "max_texture_size": 1024,
+    "file_bytes": 89156
+  },
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\994ee7232fe64b838055ce6e5129e2e6.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\FoldedCloth.glb",
+    "original_triangles": 34816,
+    "triangles": 4000,
+    "mesh_objects": 1,
+    "max_texture_size": 1024,
+    "file_bytes": 442288
+  },
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\gloves_-thicken.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\Gloves.glb",
+    "original_triangles": 62299,
+    "triangles": 6000,
+    "mesh_objects": 1,
+    "max_texture_size": 1024,
+    "file_bytes": 191380
+  },
+  {
+    "source": "model\\pill+bottle+3d+model.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\BleachBottle.glb",
+    "original_triangles": 37204,
+    "triangles": 4000,
+    "mesh_objects": 1,
+    "max_texture_size": 1024,
+    "file_bytes": 516588
+  },
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\\u751f\u7269\u91ab\u7642\u5ee2\u68c4\u7269(4\u888b\u5b50)_\u4e0d\u900f\u660e_\u6a19\u7c64\u5370\u5728\u888b\u4e0a.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\WasteBags.glb",
+    "original_triangles": 224768,
+    "triangles": 39593,
+    "mesh_objects": 12,
+    "max_texture_size": 2048,
+    "file_bytes": 1467316
+  },
+  {
+    "source": "Chemotherapy_MR\\Assets\\Ace\\Models\\\u5438\u6c34\u770b\u8b77\u588a.glb",
+    "output": "Chemotherapy_MR\\Assets\\Ace\\Models\\Optimized\\AbsorbentPad.glb",
+    "original_triangles": 9694,
+    "triangles": 9694,
+    "mesh_objects": 2,
+    "max_texture_size": 0,
+    "file_bytes": 299080,
+    "size_m": [
+      0.17,
+      0.17,
+      0.0027
+    ]
+  }
+]

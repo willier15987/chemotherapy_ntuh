@@ -1,0 +1,23 @@
+{
+  "checkedExistingTransforms": 923,
+  "checkedExistingRectTransforms": 408,
+  "changedRotations": [
+    {
+      "id": "1905088094",
+      "name": "RuntimeVisual",
+      "old": [
+        0.5,
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "new": [
+        -0.0,
+        -0.7071068,
+        -0.7071068,
+        0.0
+      ],
+      "kind": "4"
+    }
+  ]
+}

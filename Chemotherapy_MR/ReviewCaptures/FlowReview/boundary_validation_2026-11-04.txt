@@ -1,0 +1,44 @@
+PASS Open cordon has no restriction
+PASS Closed cordon requires staying outside before PPE
+PASS Early entry waits for warning delay
+PASS Early entry produces entry warning and visible panel
+PASS 10 cm head lean is within entry margin
+PASS Returning outside clears entry warning
+PASS PPE intro remains outside-only
+PASS PPE intro advances only to hair cap
+PASS PPE hair cap advances only to goggles
+PASS PPE goggles advances only to gown
+PASS PPE gown advances only to shoe covers
+PASS PPE shoe covers advances only to gloves
+PASS Gloves pending still forbids entry
+PASS Outside clears gloves-pending warning
+PASS Gloves confirmation permits entry without demanding immediate entry
+PASS A shallow lean does not latch first entry
+PASS Outside before first entry remains permitted
+PASS Entering after PPE enables confinement
+PASS Early exit waits for warning delay
+PASS Early exit warns about shoe covers
+PASS Returning inside clears exit warning
+PASS Material preparation keeps confinement
+PASS Decontamination keeps confinement
+PASS Doffing intro keeps confinement
+PASS Shoe-cover page is not yet completion
+PASS Leaving before shoe-cover confirmation warns
+PASS Shoe-cover confirmation permits leaving
+PASS Previous from completion reinstates confinement
+PASS Returning to unfinished donning restores outside rule
+PASS Reconfirming gloves outside resets first-entry history
+PASS Re-entry restores confinement
+PASS Repeated early exit still warns
+PASS Doffing completion allows outside even with cordon closed
+PASS Final cleanup does not warn outside
+PASS Restart resets warning and restriction history
+PASS New course again forbids early entry
+PASS Disabling monitor hides warning panel
+PASS Re-enabling monitor restores pending-PPE warning
+PASS Restart clears repeated early-entry warning
+PASS Powder course uses same PPE entry permission
+PASS Powder course confines after entry
+PASS Powder course warns until shoe-cover removal
+PASS Powder course releases after shoe-cover confirmation
+PASS Course completion clears all restrictions

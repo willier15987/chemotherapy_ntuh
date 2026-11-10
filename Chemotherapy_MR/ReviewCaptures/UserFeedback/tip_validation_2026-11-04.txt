@@ -1,0 +1,79 @@
+PASS Normal startup awaits student and scenario
+PASS Spill tips hidden before course
+PASS One pad and no duplicate marker
+PASS Liquid has seven placements
+PASS Liquid placement pad
+PASS Liquid placement cloth
+PASS Liquid placement cloth2
+PASS Liquid placement fiji water bottle
+PASS Liquid placement fiji water bottle 2
+PASS Liquid placement bleach
+PASS Liquid placement bag
+PASS Liquid placements reach identification
+PASS Liquid identification explains dry pad
+PASS Identification shows liquid tip only
+PASS Liquid skips wetting to common wipe
+PASS Liquid starts dry and condition permits it
+PASS Liquid zone only active
+PASS Liquid wipe UI is step 3 and dry
+PASS Inactive powder cannot advance liquid
+PASS Unheld pad cannot wipe liquid
+PASS Liquid previous skips powder-only wetting
+PASS Liquid wipe resets on re-entry
+PASS Shared pad can be held
+PASS Wrong item cannot wipe liquid
+PASS Dry held pad completes liquid wipe
+PASS Liquid tip hides immediately before pad disposal
+PASS Entering disposal preserves held kinematic lock
+PASS Liquid disposal UI is step 4
+PASS Held pad remains stable during step transition
+PASS Liquid release disposes common pad
+PASS Previous restores disposed pad
+PASS Previous restores liquid wipe with dry pad
+PASS Previous restores liquid tip for retry
+PASS Liquid previous still returns to identify
+PASS Powder restart restores dry common pad
+PASS Powder has seven placements
+PASS Powder placement pad
+PASS Powder placement cloth
+PASS Powder placement cloth2
+PASS Powder placement fiji water bottle
+PASS Powder placement fiji water bottle 2
+PASS Powder placement bleach
+PASS Powder placement bag
+PASS Powder placements reach identification
+PASS Powder identification explains wetting
+PASS Powder requires wetting step
+PASS Powder pour target is common pad
+PASS Powder bottle requires common collider
+PASS Powder dry condition fails
+PASS Pour wets shared pad and advances
+PASS Powder zone only active
+PASS Powder wipe UI is step 4
+PASS Inactive liquid cannot advance powder
+PASS Unheld pad cannot wipe powder
+PASS Powder previous returns to wetting and dries pad
+PASS Powder re-pour resumes reset wipe
+PASS Powder cannot complete with dry pad
+PASS Wrong item cannot wipe powder
+PASS Wet shared pad completes powder wipe
+PASS Powder tip hides immediately before pad disposal
+PASS Powder disposal retains held lock
+PASS Powder disposal UI is step 5
+PASS Powder held transition stays stable
+PASS Powder release disposes common pad
+PASS Powder previous restores disposed pad
+PASS Powder wipe reset preserves wet material
+PASS Previous restores powder tip for retry
+PASS Powder wetting previous restores dry pad
+PASS Next cannot bypass actual powder pour
+PASS Pour ray hits common pad
+PASS Pour ray rejects a miss
+PASS Powder-to-liquid restart restores dry and skips wet
+PASS Water-cloth wipe still uses normal zone
+PASS Bleach-cloth wipe still uses normal zone
+PASS Restart returns to start panel
+PASS Restart hides both spill tips
+PASS Restart leaves single pad dry and active
+PASS Course has 51 configured steps with one handler each
+PASS Obsolete pad and branch step objects removed

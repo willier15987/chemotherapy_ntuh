@@ -1,0 +1,65 @@
+PASS Liquid course starts normally
+PASS cloth retains Grabbable
+PASS cloth proxy renderer stays hidden
+PASS cloth2 retains Grabbable
+PASS cloth2 proxy renderer stays hidden
+PASS bleach retains Grabbable
+PASS bleach proxy renderer stays hidden
+PASS banner sign toxic retains Grabbable
+PASS banner sign toxic proxy renderer stays hidden
+PASS banner sign toxic (1) retains Grabbable
+PASS banner sign toxic (1) proxy renderer stays hidden
+PASS bag retains Grabbable
+PASS bag proxy renderer stays hidden
+PASS cloth uses 4000-triangle cloth
+PASS cloth2 uses 4000-triangle cloth
+PASS Sign blink hides proxy
+PASS Sign replacement collider enabled
+PASS Placed sign rests 2mm above floor
+PASS Pour target has matching new cloth renderer 1
+PASS Pour changes cloth material 1
+PASS Previous restores cloth dry material 1
+PASS Pour target has matching new cloth renderer 6
+PASS Pour changes cloth material 6
+PASS Previous restores cloth dry material 6
+PASS Cleanup bag state 0
+PASS Exactly one bag state 0
+PASS Closed carry collider 0
+PASS Open walls 0
+PASS Cleanup bag state 3
+PASS Exactly one bag state 3
+PASS Closed carry collider 3
+PASS Open walls 3
+PASS Cleanup bag state 4
+PASS Exactly one bag state 4
+PASS Closed carry collider 4
+PASS Open walls 4
+PASS Cleanup bag state 6
+PASS Exactly one bag state 6
+PASS Closed carry collider 6
+PASS Open walls 6
+PASS Cleanup bag state 7
+PASS Exactly one bag state 7
+PASS Closed carry collider 7
+PASS Open walls 7
+PASS Previous reopens outer bag
+PASS Closed bag is unlocked for carry
+PASS SDK can select closed bag
+PASS SDK can release closed bag
+PASS Restart returns to start form
+PASS New powder course restores double-open bag
+PASS SDK hand release at bag mouth disposes and advances with physics updates
+PASS Material placement pad
+PASS Material placement pad2
+PASS Material placement cloth
+PASS Material placement cloth2
+PASS Material placement fiji water bottle
+PASS Material placement fiji water bottle 2
+PASS Material placement bleach
+PASS Material placement bag
+PASS SDK closed-bag carry and release at final bin disposes and advances
+PASS Held new cloth does not recover near floor
+PASS New cloth physically drops then recovers to grabbable legal pose
+PASS Pour ray alignment and miss Step1_WetCloth
+PASS Pour ray alignment and miss Step4_AddBleach
+PASS Pour ray alignment and miss Step6_WetClothBleach

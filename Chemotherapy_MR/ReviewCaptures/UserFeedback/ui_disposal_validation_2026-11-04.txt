@@ -1,0 +1,33 @@
+PASS Normal startup awaits course
+PASS Scene UI visible for step 3
+PASS Scene UI keeps anchor position for step 3
+PASS Scene UI faces viewer for step 3
+PASS Scene UI follows viewer direction for step 3
+PASS Scene UI visible for step 6
+PASS Scene UI keeps anchor position for step 6
+PASS Scene UI faces viewer for step 6
+PASS Scene UI follows viewer direction for step 6
+PASS Scene UI visible for step 8
+PASS Scene UI keeps anchor position for step 8
+PASS Scene UI faces viewer for step 8
+PASS Scene UI follows viewer direction for step 8
+PASS Scene UI visible for step 9
+PASS Scene UI keeps anchor position for step 9
+PASS Scene UI faces viewer for step 9
+PASS Scene UI follows viewer direction for step 9
+PASS Manual-facing option applies anchor rotation
+PASS Restart hides shared scene UI
+PASS Disposal volume is a trigger inside bin
+PASS Bag physically centered inside bin
+PASS Old root-point distance misses this valid placement
+PASS Holding bag inside bin cannot complete
+PASS Released centered bag completes disposal
+PASS Restart then re-enter disposal restores home pose and closed state
+PASS Off-center held bag does not complete
+PASS Off-center rotated bag passes after release
+PASS Bag at bottom of bin also passes
+PASS Tilted bag uses collider center and passes
+PASS Released bag outside bin cannot complete
+PASS Bag still above bin volume cannot complete
+PASS Disabled disposal volume cannot fall back to old point
+PASS Outer scene confirmation enters bag disposal

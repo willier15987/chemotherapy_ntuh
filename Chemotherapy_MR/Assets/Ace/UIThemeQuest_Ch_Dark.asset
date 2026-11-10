@@ -46,9 +46,9 @@ MonoBehaviour:
     pressed: {r: 0.8666667, g: 0.08235294, b: 0.20784314, a: 0.69803923}
     selected: {r: 0.8666667, g: 0.08235294, b: 0.20784314, a: 0.69803923}
     disabled: {r: 0.8666667, g: 0.08235294, b: 0.20784314, a: 0.101960786}
-  textFontBold: {fileID: 11400000, guid: 67ff2b480c22b3746b5a56176680f2b1, type: 2}
-  textFontMedium: {fileID: 11400000, guid: 67ff2b480c22b3746b5a56176680f2b1, type: 2}
-  textFontRegular: {fileID: 11400000, guid: 67ff2b480c22b3746b5a56176680f2b1, type: 2}
+  textFontBold: {fileID: 11400000, guid: 2b0bf169791b152469a08dfdfd075047, type: 2}
+  textFontMedium: {fileID: 11400000, guid: 2b0bf169791b152469a08dfdfd075047, type: 2}
+  textFontRegular: {fileID: 11400000, guid: 2b0bf169791b152469a08dfdfd075047, type: 2}
   acPrimaryButton: {fileID: 9100000, guid: b92a148dcc32e0c49a76ca319938c23c, type: 2}
   acSecondaryButton: {fileID: 9100000, guid: 0db508f5b99fa0843b166ffb22a8a9db, type: 2}
   acBorderlessButton: {fileID: 9100000, guid: 9ad1b5a33a872764481c5a891d3db009, type: 2}

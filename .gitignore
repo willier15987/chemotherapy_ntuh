@@ -44,6 +44,15 @@ Desktop.ini
 # 如果要追蹤 Assets/ 內的 fbx/模型，請把上面幾行刪除，
 # 並改用 Git LFS：git lfs track "*.fbx"
 
+# 原始下載模型（Assets 外，N95Mask.glb 127 MB 超過 GitHub 單檔 100 MB 上限）；
+# 專案使用的減面版已在 Assets/Ace/Models/
+/1021_Model/
+
+# Unity 建置工具暫存與當機自動回復場景
+.utmp/
+**/[Aa]ssets/_Recovery/
+**/[Aa]ssets/_Recovery.meta
+
 # ── Python 與工具腳本產生的暫存 ──────────────────────────
 __pycache__/
 *.pyc

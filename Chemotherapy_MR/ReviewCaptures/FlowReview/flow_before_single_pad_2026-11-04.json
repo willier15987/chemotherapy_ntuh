@@ -1,0 +1,1603 @@
+{
+  "date": "2026-11-04",
+  "phases": [
+    {
+      "index": 0,
+      "name": "Phase1_InitialResponse",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 1：初始反應",
+          "body": "發現化療藥物溢灑，立即啟動緊急應變。\nPPE 全部穿戴完成前，請留在溢灑區外。\n按「下一步」開始。",
+          "audio": "Assets/Ace/Audio/P1/P1_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_WearMask",
+          "title": "步驟1：佩戴 N95 口罩",
+          "body": "請拿起 N95 口罩並佩戴至臉部。",
+          "audio": "Assets/Ace/Audio/P1/P1_1.mp3",
+          "components": [
+            {
+              "type": "WearItemHandler",
+              "fields": {
+                "wearableItem": {
+                  "name": "N95",
+                  "type": "WearableItem",
+                  "asset": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_MarkZone",
+          "title": "步驟2：確認污染範圍",
+          "body": "請在污染區外觀察溢灑範圍，確認需處理的區域。\n避免他人進入；PPE 穿戴完成前請勿入內。\n確認後按「下一步」。",
+          "audio": "Assets/Ace/Audio/P1/P1_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_PlaceWarning",
+          "title": "步驟3：設置警告標誌",
+          "body": "請將警告標誌放置到指定位置，標示化療藥物危險區域。",
+          "audio": "Assets/Ace/Audio/P1/P1_3.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": {
+                "zones": [
+                  "warningPosition",
+                  "warningPosition2"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_PullCordon",
+          "title": "步驟4：拉設警戒繩",
+          "body": "在線外依序繞四根樁，再回第一根封閉。\n封閉後留在線外，PPE 全部完成才可進入。",
+          "audio": "Assets/Ace/Audio/P1/P1_4.mp3",
+          "components": [
+            {
+              "type": "CordonHandler",
+              "fields": {
+                "cordonSystem": {
+                  "name": "CordonSystem",
+                  "type": "CordonSystem",
+                  "asset": ""
+                },
+                "isTeardown": false
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_Complete",
+          "title": "Phase 1 完成",
+          "body": "初始反應措施已完成！\n警戒線已封閉，請留在線外，接著依序完成個人防護裝備穿戴。",
+          "audio": "Assets/Ace/Audio/P1/P1_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Phase2_PPEDonning",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 2：個人防護裝備穿戴",
+          "body": "請在線外依序穿戴，不可跳步：\n髮帽→護目鏡→防水隔離衣→鞋套→雙層手套。\n每項完成才按「下一步」，全部完成才可進入。",
+          "audio": "Assets/Ace/Audio/P2/P2_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_HairCap",
+          "title": "步驟 1：佩戴髮帽",
+          "body": "穿戴第 1/5 項：請依照示範戴上髮帽。\n請留在警戒線外；完成本項後才按「下一步」，接著戴護目鏡。",
+          "audio": "Assets/Ace/Audio/P2/P2_1.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "00",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/00.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step1"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_Goggles",
+          "title": "步驟 2：佩戴護目鏡",
+          "body": "穿戴第 2/5 項：確認髮帽已戴妥，再依照示範戴上護目鏡。\n請留在警戒線外；完成本項後才按「下一步」，接著穿防水隔離衣。",
+          "audio": "Assets/Ace/Audio/P2/P2_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "01",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/01.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step2"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_Gown",
+          "title": "步驟 3：穿著防水隔離衣",
+          "body": "穿戴第 3/5 項：確認髮帽與護目鏡已戴妥，再依照示範穿上防水隔離衣。\n請留在警戒線外；完成本項後才按「下一步」，接著穿鞋套。",
+          "audio": "Assets/Ace/Audio/P2/P2_3.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "02",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/02.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step3"
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_ShoeCovers",
+          "title": "步驟 4：穿著鞋套",
+          "body": "穿戴第 4/5 項：確認前面的裝備已依序穿戴，再依照示範穿上鞋套。\n請留在警戒線外；完成本項後才按「下一步」，接著戴雙層手套。",
+          "audio": "Assets/Ace/Audio/P2/P2_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "03",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/03.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step4"
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_Gloves",
+          "title": "步驟 5：戴上雙層手套",
+          "body": "第 5/5 項：依示範先戴內層、再戴外層手套。\n內層在袖口內，外層包覆袖口。\n在線外確認全部 PPE 戴妥後，才按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "04",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/04.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step5"
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_Complete",
+          "title": "Phase2 PPE 穿戴完成",
+          "body": "PPE 已全部依序穿戴完成，現在可進入溢灑區。\n進入後，鞋套脫除完成前不可離開。\n按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Phase3_MaterialPrep",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 3：溢灑處理準備",
+          "body": "請確認 PPE 全部穿戴妥當，再進入警戒線內。\n準備溢灑處理所需器材；進入後，脫除鞋套完成前不得離開警戒區。\n請按「下一步」開始器材準備。",
+          "audio": "Assets/Ace/Audio/P3/P3_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_PlaceItems",
+          "title": "步驟 1：擺放器材",
+          "body": "請將桌上的器材一一拿起，放置到對應的標示位置。",
+          "audio": "Assets/Ace/Audio/P3/P3_1.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": {
+                "zones": [
+                  "AbsorbPad_placeZone",
+                  "AbsorbPad_placeZone (1)",
+                  "WipingCloth_placeZone",
+                  "WipingCloth_placeZone 2",
+                  "Water_placeZone",
+                  "Water_placeZone 2",
+                  "Bleach_placeZone",
+                  "WasteBag_placeZone"
+                ]
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_IdentifySpill",
+          "title": "步驟 2：辨別溢灑類型",
+          "body": "觀察溢灑區域，辨別化療藥品的溢灑類型。\n確認後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P3/P3_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_WetLiquidPad",
+          "title": "步驟 3：濕潤看護墊",
+          "body": "請拿起清水瓶，將水倒在吸水看護墊上，使其充分濕潤。",
+          "audio": "Assets/Ace/Audio/P3/P3_3.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": {
+                "bottle": {
+                  "name": "fiji water bottle",
+                  "type": "PourableBottle",
+                  "asset": ""
+                },
+                "target": {
+                  "name": "pad_sim",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "targetCollider": null,
+                "dryMaterial": {
+                  "name": "cloth_default",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_default.mat"
+                },
+                "wetMaterial": {
+                  "name": "cloth_wet",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_wet.mat"
+                }
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Liquid"
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_AbsorbLiquid",
+          "title": "步驟 4：清潔液體溢灑",
+          "body": "請拿起濕潤的看護墊，在液體溢灑區域上來回擦拭，至藥液完全吸附。",
+          "audio": "Assets/Ace/Audio/P3/P3_4.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": {
+                "wipeZone": {
+                  "name": "liquid_wipeZone",
+                  "type": "WipeZone",
+                  "asset": ""
+                },
+                "requiredWiper": {
+                  "name": "pad",
+                  "type": "GameObject",
+                  "asset": ""
+                }
+              }
+            },
+            {
+              "type": "ItemWetCondition",
+              "fields": {
+                "targetRenderer": {
+                  "name": "pad_sim",
+                  "type": "MeshRenderer",
+                  "asset": ""
+                },
+                "wetMaterial": {
+                  "name": "cloth_wet",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_wet.mat"
+                }
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Liquid"
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_DisposeLiquidPad",
+          "title": "步驟 5：丟棄吸水看護墊",
+          "body": "請將使用過的吸水看護墊丟入毒性廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P3/P3_5.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "pad",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "WasteOpening",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Liquid"
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_WetPowderPad",
+          "title": "步驟 3：濕潤看護墊",
+          "body": "請拿起清水瓶，將水倒在吸水看護墊上，使其充分濕潤。",
+          "audio": "Assets/Ace/Audio/P3/P3_6.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": {
+                "bottle": {
+                  "name": "fiji water bottle",
+                  "type": "PourableBottle",
+                  "asset": ""
+                },
+                "target": {
+                  "name": "pad2_sim",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "targetCollider": null,
+                "dryMaterial": {
+                  "name": "cloth_default",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_default.mat"
+                },
+                "wetMaterial": {
+                  "name": "cloth_wet",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_wet.mat"
+                }
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Powder"
+              }
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "name": "Step7_WipePowder",
+          "title": "步驟 4：清潔粉末溢灑",
+          "body": "請拿起濕潤的看護墊，在粉末溢灑區域上來回擦拭，將粉末完全覆蓋清除。",
+          "audio": "Assets/Ace/Audio/P3/P3_7.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": {
+                "wipeZone": {
+                  "name": "powder_wipeZone",
+                  "type": "WipeZone",
+                  "asset": ""
+                },
+                "requiredWiper": {
+                  "name": "pad2",
+                  "type": "GameObject",
+                  "asset": ""
+                }
+              }
+            },
+            {
+              "type": "ItemWetCondition",
+              "fields": {
+                "targetRenderer": {
+                  "name": "pad2_sim",
+                  "type": "MeshRenderer",
+                  "asset": ""
+                },
+                "wetMaterial": {
+                  "name": "cloth_wet",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/cloth_wet.mat"
+                }
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Powder"
+              }
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "name": "Step8_DisposePowderPad",
+          "title": "步驟 5：丟棄吸水看護墊",
+          "body": "請將使用過的吸水看護墊丟入毒性廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P3/P3_8.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "pad2",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "WasteOpening",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": {
+                "scenario": "Powder"
+              }
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "name": "Step9_Complete",
+          "title": "Phase3 溢灑處理完成",
+          "body": "溢灑處理完成！\n即將進入清潔消毒階段。",
+          "audio": "Assets/Ace/Audio/P3/P3_9.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Phase4_Decontamination",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 4：清潔處理",
+          "body": "進行清水清潔與化學去活性。\n請留在警戒線內，完成後續 PPE 脫除流程中的鞋套脫除，才可離開。\n請按「下一步」開始清潔處理。",
+          "audio": "Assets/Ace/Audio/P4/P4_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_WetCloth",
+          "title": "步驟 1：沾濕抹布",
+          "body": "請拿起清水瓶，將水倒在抹布上，以不滴水為原則。",
+          "audio": "Assets/Ace/Audio/P4/P4_1.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": {
+                "bottle": {
+                  "name": "fiji water bottle",
+                  "type": "PourableBottle",
+                  "asset": ""
+                },
+                "target": {
+                  "name": "cloth_sim",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "targetCollider": null,
+                "dryMaterial": {
+                  "name": "ClothDry",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/RuntimeModels/ClothDry.mat"
+                },
+                "wetMaterial": {
+                  "name": "ClothWet",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/RuntimeModels/ClothWet.mat"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_WipeClean",
+          "title": "步驟 2：清水擦拭",
+          "body": "請拿起清水抹布，由外向內擦拭。",
+          "audio": "Assets/Ace/Audio/P4/P4_2.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": {
+                "wipeZone": {
+                  "name": "clean_wipeZone",
+                  "type": "WipeZone",
+                  "asset": ""
+                },
+                "requiredWiper": {
+                  "name": "cloth",
+                  "type": "GameObject",
+                  "asset": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_DisposeCloth1",
+          "title": "步驟 3：丟棄抹布",
+          "body": "擦拭完畢後，丟入標有有毒性廢棄物雙層塑膠袋。",
+          "audio": "Assets/Ace/Audio/P4/P4_3.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "cloth",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "WasteOpening",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_AddBleach",
+          "title": "步驟 4：加入漂白錠",
+          "body": "拿起漂白錠，全數倒入500c.c清水中。",
+          "audio": "Assets/Ace/Audio/P4/P4_4.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": {
+                "bottle": {
+                  "name": "bleach",
+                  "type": "PourableBottle",
+                  "asset": ""
+                },
+                "target": {
+                  "name": "water",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "targetCollider": null,
+                "dryMaterial": {
+                  "name": "liquid_shader",
+                  "type": "Material",
+                  "asset": "Assets/Ace/shader/liquid_shader.mat"
+                },
+                "wetMaterial": {
+                  "name": "liquid_shader 1",
+                  "type": "Material",
+                  "asset": "Assets/Ace/shader/liquid_shader 1.mat"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_ShakeMix",
+          "title": "步驟 5：均勻搖晃",
+          "body": "搖晃均勻後，即可得到濃度2%漂白水。",
+          "audio": "Assets/Ace/Audio/P4/P4_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_WetClothBleach",
+          "title": "步驟 6：抹布沾濕漂白水",
+          "body": "請拿起2%漂白水，將抹布2沾漂白水，以不滴水為原則。",
+          "audio": "Assets/Ace/Audio/P4/P4_6.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": {
+                "bottle": {
+                  "name": "fiji water bottle 2",
+                  "type": "PourableBottle",
+                  "asset": ""
+                },
+                "target": {
+                  "name": "clothe2_sim",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "targetCollider": null,
+                "dryMaterial": {
+                  "name": "ClothDry",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/RuntimeModels/ClothDry.mat"
+                },
+                "wetMaterial": {
+                  "name": "ClothBleach",
+                  "type": "Material",
+                  "asset": "Assets/Ace/Mat/RuntimeModels/ClothBleach.mat"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "name": "Step7_WipeBleach",
+          "title": "步驟 7：漂白水擦拭",
+          "body": "使用沾漂白水之抹布清潔現場，由外向內擦拭。",
+          "audio": "Assets/Ace/Audio/P4/P4_7.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": {
+                "wipeZone": {
+                  "name": "clean_wipeZone",
+                  "type": "WipeZone",
+                  "asset": ""
+                },
+                "requiredWiper": {
+                  "name": "cloth2",
+                  "type": "GameObject",
+                  "asset": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "name": "Step8_DisposeCloth2",
+          "title": "步驟 8：丟棄漂白水抹布",
+          "body": "擦拭完畢後，丟入標有有毒性廢棄物雙層塑膠袋。",
+          "audio": "Assets/Ace/Audio/P4/P4_8.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "cloth2",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "WasteOpening",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "name": "Step9_WaitDeactivate",
+          "title": "步驟 9：去除活性",
+          "body": "確保表面有漂白水覆蓋保持濕潤，等待10分鐘去除活性。",
+          "audio": "Assets/Ace/Audio/P4/P4_9.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "name": "Step10_Complete",
+          "title": "Phase4 清潔處理完成",
+          "body": "清潔處理完成！\n即將裝備脫除階段。",
+          "audio": "Assets/Ace/Audio/P4/P4_10.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Phase5_PPEDoffing",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 5：個人防護裝備脫除",
+          "body": "依序脫除：外手套→護目鏡→髮帽→隔離衣→鞋套。\n脫下物品放入雙層袋；鞋套脫完前不可離開。\n保留 N95、內層手套；每項完成才按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_OutterGloves",
+          "title": "步驟 1：脫下外層手套",
+          "body": "脫除第 1/5 項：請依照示範脫下外層手套，放入毒性廢棄物雙層塑膠袋。\n保留內層手套，請留在警戒線內；完成後按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "04",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/04.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step5"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_Goggles",
+          "title": "步驟 2：脫下護目鏡",
+          "body": "脫除第 2/5 項：外層手套脫除後，再依照示範脫下護目鏡，放入毒性廢棄物雙層塑膠袋。\n請留在警戒線內；完成後按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "01",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/01.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step2"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_HairCap",
+          "title": "步驟 3：脫下髮帽",
+          "body": "脫除第 3/5 項：護目鏡脫除後，再依照示範脫下髮帽，放入毒性廢棄物雙層塑膠袋。\n請留在警戒線內；完成後按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_1.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "00",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/00.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step1"
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_Gown",
+          "title": "步驟 4：脫除防水隔離衣",
+          "body": "脫除第 4/5 項：髮帽脫除後，再依照示範脫除防水隔離衣，放入毒性廢棄物雙層塑膠袋。\n鞋套尚未脫除，請留在警戒線內；完成後按「下一步」。",
+          "audio": "Assets/Ace/Audio/P2/P2_3.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "02",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/02.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step3"
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_ShoeCovers",
+          "title": "步驟 5：脫下鞋套",
+          "body": "第 5/5 項：脫下鞋套，放入毒性廢棄物雙層袋。\n完成並按「下一步」確認後，才可離開警戒區。\nN95、內層手套保留至後續步驟。",
+          "audio": "Assets/Ace/Audio/P2/P2_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "03",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/03.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step4"
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_Complete",
+          "title": "Phase5 外層裝備與鞋套脫除完成",
+          "body": "外層裝備與鞋套已依序脫除，現在可離開警戒區。\nN95、內層手套保留至後續步驟。\n按「下一步」繼續最終清理。",
+          "audio": "Assets/Ace/Audio/P2/P2_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Phase6_FinalCleanup",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Timer",
+          "title": "Phase6：去活性完成",
+          "body": "10 分鐘已過，去活性程序完成，請繼續後續處理步驟。",
+          "audio": "Assets/Ace/Audio/P6/P6_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_TeardownCordon",
+          "title": "步驟1：撤除警戒線",
+          "body": "收起警戒帶，將警戒線收回。",
+          "audio": "Assets/Ace/Audio/P6/P6_1.mp3",
+          "components": [
+            {
+              "type": "CordonHandler",
+              "fields": {
+                "cordonSystem": {
+                  "name": "CordonSystem",
+                  "type": "CordonSystem",
+                  "asset": ""
+                },
+                "isTeardown": true
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Step2_DisposeTape",
+          "title": "步驟2：丟棄警戒帶",
+          "body": "將收好的警戒帶放入毒性廢棄物袋中。",
+          "audio": "Assets/Ace/Audio/P6/P6_2.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "lineBall",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "WasteOpening",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Step3_SealInnerBag",
+          "title": "步驟3：內層塑膠袋束口",
+          "body": "將內層毒性廢棄物袋束口綁緊，確認無滲漏後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_3.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": {
+                "uiTip": {
+                  "name": "UI_NextBtn",
+                  "type": "UIStepController",
+                  "asset": ""
+                },
+                "tipTitle": "廢棄物袋綁緊",
+                "tipContent": "將內層毒性廢棄物袋束口綁緊，確認無滲漏後點擊下一步。",
+                "uiPosition": {
+                  "name": "step3_UI_position",
+                  "type": "Transform",
+                  "asset": ""
+                }
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Step4_RemoveInnerGloves",
+          "title": "步驟4：脫去內層手套",
+          "body": "依照影片示範，小心脫去內層手套，避免污染手部，完成後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": {
+                "videoPlayer": {
+                  "name": "ContentUIExample-VideoPlayer",
+                  "type": "VideoPlayer",
+                  "asset": ""
+                },
+                "clip": {
+                  "name": "03",
+                  "type": "VideoClip",
+                  "asset": "Assets/Ace/video/03.mp4"
+                },
+                "showAvatar": false,
+                "avatarAnimator": {
+                  "name": "animal_people_wolf_1_SimpleMovement",
+                  "type": "Animator",
+                  "asset": ""
+                },
+                "animTrigger": "step4"
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Step5_WearNewGloves",
+          "title": "步驟5：換上新手套",
+          "body": "戴上一雙全新的清潔手套，準備處理外層廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P6/P6_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_SealOuterBag",
+          "title": "步驟6：外層塑膠袋束口",
+          "body": "將外層毒性廢棄物袋束口綁緊，確認雙層包裝皆已密封。",
+          "audio": "Assets/Ace/Audio/P6/P6_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "name": "Step7_DisposeBag",
+          "title": "步驟7：丟棄廢棄物袋",
+          "body": "將雙層廢棄物袋放至院內指定的化療廢棄物收集桶。",
+          "audio": "Assets/Ace/Audio/P6/P6_7.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": {
+                "item": {
+                  "name": "DeskTrashBin",
+                  "type": "GameObject",
+                  "asset": ""
+                },
+                "wasteBagTarget": {
+                  "name": "bagPosition",
+                  "type": "Transform",
+                  "asset": ""
+                },
+                "snapDistance": 0.2,
+                "lockOnReset": false
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "name": "Step8_RemoveEquip",
+          "title": "步驟8：脫去裝備",
+          "body": "脫去 N95 口罩，將 N95 口罩丟入毒性廢棄物垃圾桶，接著脫去手套，將手套放入毒性廢棄物垃圾桶。完成裝備去除。",
+          "audio": "Assets/Ace/Audio/P6/P6_8.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": {
+                "uiTip": {
+                  "name": "UI_NextBtn",
+                  "type": "UIStepController",
+                  "asset": ""
+                },
+                "tipTitle": "脫去裝備",
+                "tipContent": "脫去 N95 口罩，將 N95 口罩丟入毒性廢棄物垃圾桶，接著脫去手套，將手套放入毒性廢棄物垃圾桶。完成裝備去除。",
+                "uiPosition": {
+                  "name": "step8_UI_position",
+                  "type": "Transform",
+                  "asset": ""
+                }
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "name": "Step9_WashHands",
+          "title": "步驟9：正確洗手",
+          "body": "以七步洗手法徹底清洗雙手至少 20 秒，完成後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_9.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": {
+                "uiTip": {
+                  "name": "UI_NextBtn",
+                  "type": "UIStepController",
+                  "asset": ""
+                },
+                "tipTitle": "七步驟洗手",
+                "tipContent": "以七步洗手法徹底清洗雙手至少 20 秒，完成後點擊下一步。",
+                "uiPosition": {
+                  "name": "step9_UI_position",
+                  "type": "Transform",
+                  "asset": ""
+                }
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "name": "Step10_RemoveSign",
+          "title": "步驟10：撤除警示牌",
+          "body": "回到現場，將化療溢灑警示牌收起，放回原來的存放位置。",
+          "audio": "Assets/Ace/Audio/P6/P6_10.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": {
+                "zones": [
+                  "sign_placeZone",
+                  "sign_placeZone2"
+                ]
+              }
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "name": "Step11_ContactCleaner",
+          "title": "步驟11：聯絡清潔人員",
+          "body": "聯絡清潔人員，通知進行污染區域的一般清潔作業。",
+          "audio": "Assets/Ace/Audio/P6/P6_11.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "name": "Step12_Report",
+          "title": "步驟12：完成通報",
+          "body": "向機關主管通報事件經過，並依規定填寫異常事件通報表，完成本次化療藥品溢灑處理。",
+          "audio": "Assets/Ace/Audio/P6/P6_12.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": {}
+            },
+            {
+              "type": "StepModelState",
+              "fields": {
+                "target": {
+                  "name": "DeskTrashBin",
+                  "type": "ModelStateController",
+                  "asset": ""
+                },
+                "state": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "wipeZones": [
+    {
+      "name": "liquid_wipeZone",
+      "ratio": 0.9,
+      "outsideIn": false,
+      "columns": 6,
+      "rows": 8
+    },
+    {
+      "name": "clean_wipeZone",
+      "ratio": 1.0,
+      "outsideIn": true,
+      "columns": 4,
+      "rows": 4
+    },
+    {
+      "name": "bleach_clean_wipeZone",
+      "ratio": 1.0,
+      "outsideIn": false,
+      "columns": 4,
+      "rows": 4
+    },
+    {
+      "name": "powder_wipeZone",
+      "ratio": 0.9,
+      "outsideIn": false,
+      "columns": 6,
+      "rows": 5
+    }
+  ],
+  "completion": "您已完成化療藥品溢灑處理的完整流程。重點回顧：\n1. 立即戴上 N95，設立警示牌與警戒線，管制人員走動。\n2. 在線外依序穿戴髮帽、護目鏡、防水隔離衣、鞋套、雙層手套（內層在袖口內，外層包覆袖口），全部完成後才可進入溢灑區。\n3. 以吸水看護墊吸附溢灑物；粉末需先將看護墊沾濕。用過的物品丟入毒性廢棄物雙層塑膠袋。\n4. 先以清水、再以 2% 漂白水由外向內擦拭，保持濕潤靜置 10 分鐘去活性。\n5. 依序脫除外層手套、護目鏡、髮帽、隔離衣、鞋套，之後才可跨出污染區。\n6. 撤除警戒線、束緊雙層廢棄袋、洗手、撤除警示牌、聯絡清潔人員並完成異常事件通報；若有人員受傷，需另行完成職災通報。"
+}

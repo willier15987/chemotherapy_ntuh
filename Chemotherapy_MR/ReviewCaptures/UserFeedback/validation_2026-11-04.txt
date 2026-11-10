@@ -1,0 +1,84 @@
+PASS Startup awaits start; review hidden
+PASS Initial bag cannot be grabbed
+PASS Box body enlarged to 56 by 44 by 24 cm
+PASS Box has floor plus four walls
+PASS Box remains fixed and has no grab component
+PASS Supply fits inside enlarged box: pad
+PASS Loose supply has gravity: pad
+PASS Supply fits inside enlarged box: cloth
+PASS Loose supply has gravity: cloth
+PASS Supply fits inside enlarged box: cloth2
+PASS Loose supply has gravity: cloth2
+PASS Supply fits inside enlarged box: fiji water bottle
+PASS Loose supply has gravity: fiji water bottle
+PASS Supply fits inside enlarged box: fiji water bottle 2
+PASS Loose supply has gravity: fiji water bottle 2
+PASS Supply fits inside enlarged box: bleach
+PASS Loose supply has gravity: bleach
+PASS Supply fits inside enlarged box: bag
+PASS Loose supply has gravity: bag
+PASS N95 wears and advances
+PASS Worn N95 is fixed and both grabbing components off
+PASS Restart makes N95 available again
+PASS Non-current loose item releases with gravity
+PASS Released non-current item falls instead of floating
+PASS Dropped cloth returns inside box and remains grabbable
+PASS Seven supplies complete placement
+PASS Placed item has no active grab entry: pad
+PASS Placed item has no active grab entry: cloth
+PASS Placed item has no active grab entry: cloth2
+PASS Placed item has no active grab entry: fiji water bottle
+PASS Placed item has no active grab entry: fiji water bottle 2
+PASS Placed item has no active grab entry: bleach
+PASS Placed item has no active grab entry: bag
+PASS Current pad re-enables full grabbing
+PASS Unused placed cloth stays locked
+PASS Inner seal uses scene UI
+PASS Inner seal shows opening bag and locks it
+PASS Inner scene UI uses anchor position and preserves orientation
+PASS Main next cannot bypass inner scene confirmation
+PASS Inner confirmation seals inner bag
+PASS Outer seal has scene handler, no next-button handler
+PASS Outer scene UI visible and bag remains fixed
+PASS Main next cannot bypass outer confirmation
+PASS Outer confirmation closes bag and enables carry
+PASS Carried bag moves away from home
+PASS Restart cancels held bag selection
+PASS Restart restores bag pose and parent
+PASS Restart restores bag opening state and hides expanded bag
+PASS Restart disables bag grab entries
+PASS Restart refreshes bag recovery home
+PASS Next course unfolds bag at original home
+PASS Previous from carry returns to scene confirmation
+PASS Previous restores bag position and inner-sealed state
+PASS Previous cancels grab and fixes bag for sealing
+PASS Closed bag can still be carried and disposed
+PASS Restart after disposal restores bag home and state
+PASS Packed supply bag also returns to its box position
+PASS Packed bag restart cancels holding and restores gravity
+INFO dropped bag: state=2 pos=(-0.152, -0.036, 2.277) legal=(-0.152, -0.034, 2.277) initial=(-0.152, -0.034, 2.277)
+PASS Dropped closed bag recovers without reopening
+PASS Recovered closed bag remains physical and grabbable
+PASS Completion opens separate review UI
+PASS Review is paginated
+PASS Fixed instruction panel hidden at completion
+PASS Review opens in front of eyes
+PASS Review supports hand poke and ray
+PASS Review confirm event targets cloned UI
+PASS Review follows head translation and rotation
+PASS Review page 1 fits panel
+PASS Review page 1 has correct action
+PASS Review page 2 fits panel
+PASS Review page 2 has correct action
+PASS Review page 3 fits panel
+PASS Review page 3 has correct action
+PASS Review page 4 fits panel
+PASS Review page 4 has correct action
+PASS Review page 5 fits panel
+PASS Review page 5 has correct action
+PASS Review page 6 fits panel
+PASS Review page 6 has correct action
+PASS Review page 7 fits panel
+PASS Review page 7 has correct action
+PASS Final review button restarts and closes review
+PASS Hidden review has no stale callback

@@ -1,0 +1,488 @@
+[
+  {
+    "phase": 1,
+    "index": 0,
+    "name": "Step0_Intro",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 1,
+    "index": 1,
+    "name": "Step1_WearMask",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 1,
+    "index": 2,
+    "name": "Step2_MarkZone",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 1,
+    "index": 3,
+    "name": "Step3_PlaceWarning",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 1,
+    "index": 4,
+    "name": "Step4_PullCordon",
+    "overflow": false,
+    "font": 10.85,
+    "preferred": 44.16,
+    "height": 43.6
+  },
+  {
+    "phase": 1,
+    "index": 5,
+    "name": "Step5_Complete",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 0,
+    "name": "Step0_Intro",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 1,
+    "name": "Step1_HairCap",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 2,
+    "name": "Step2_Goggles",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 3,
+    "name": "Step3_Gown",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 4,
+    "name": "Step4_ShoeCovers",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 5,
+    "name": "Step5_Gloves",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 2,
+    "index": 6,
+    "name": "Step6_Complete",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 0,
+    "name": "Step0_Intro",
+    "overflow": false,
+    "font": 10.85,
+    "preferred": 44.16,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 1,
+    "name": "Step1_PlaceItems",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 2,
+    "name": "Step2_IdentifySpill",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 3,
+    "name": "Step3_WetLiquidPad",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 4,
+    "name": "Step4_AbsorbLiquid",
+    "overflow": false,
+    "font": 10.85,
+    "preferred": 44.16,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 5,
+    "name": "Step5_DisposeLiquidPad",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 6,
+    "name": "Step6_WetPowderPad",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 7,
+    "name": "Step7_WipePowder",
+    "overflow": false,
+    "font": 10.85,
+    "preferred": 44.16,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 8,
+    "name": "Step8_DisposePowderPad",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 3,
+    "index": 9,
+    "name": "Step9_Complete",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 0,
+    "name": "Step0_Intro",
+    "overflow": false,
+    "font": 10.85,
+    "preferred": 44.16,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 1,
+    "name": "Step1_WetCloth",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 2,
+    "name": "Step2_WipeClean",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 3,
+    "name": "Step3_DisposeCloth1",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 4,
+    "name": "Step4_AddBleach",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 5,
+    "name": "Step5_ShakeMix",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 6,
+    "name": "Step6_WetClothBleach",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 7,
+    "name": "Step7_WipeBleach",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 8,
+    "name": "Step8_DisposeCloth2",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 9,
+    "name": "Step9_WaitDeactivate",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 4,
+    "index": 10,
+    "name": "Step10_Complete",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 0,
+    "name": "Step0_Intro",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 1,
+    "name": "Step1_OutterGloves",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 2,
+    "name": "Step2_Goggles",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 3,
+    "name": "Step3_HairCap",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 4,
+    "name": "Step4_Gown",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 5,
+    "name": "Step5_ShoeCovers",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 5,
+    "index": 6,
+    "name": "Step6_Complete",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 0,
+    "name": "Step0_Timer",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 1,
+    "name": "Step1_TeardownCordon",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 2,
+    "name": "Step2_DisposeTape",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 3,
+    "name": "Step3_SealInnerBag",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 4,
+    "name": "Step4_RemoveInnerGloves",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 5,
+    "name": "Step5_WearNewGloves",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 6,
+    "name": "Step6_SealOuterBag",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 7,
+    "name": "Step7_DisposeBag",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 8,
+    "name": "Step8_RemoveEquip",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 9,
+    "name": "Step9_WashHands",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 10,
+    "name": "Step10_RemoveSign",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 33.1,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 11,
+    "name": "Step11_ContactCleaner",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 10.99,
+    "height": 43.6
+  },
+  {
+    "phase": 6,
+    "index": 12,
+    "name": "Step12_Report",
+    "overflow": false,
+    "font": 11.0,
+    "preferred": 22.05,
+    "height": 43.6
+  }
+]

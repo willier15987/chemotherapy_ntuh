@@ -1,0 +1,50 @@
+PASS Normal startup awaits student and scenario
+PASS Exactly one pad in scene
+PASS Second pad placement marker removed
+PASS Preparation requires seven items
+PASS Liquid placement pad
+PASS Liquid placement cloth
+PASS Liquid placement cloth2
+PASS Liquid placement fiji water bottle
+PASS Liquid placement fiji water bottle 2
+PASS Liquid placement bleach
+PASS Liquid placement bag
+PASS Seven placements reach identification
+PASS Liquid skips wetting and reaches common wipe
+PASS Liquid active zone only
+PASS Shared pad starts dry
+PASS Dry pad satisfies liquid condition
+PASS Shared pad unlocked for liquid
+PASS Liquid instructions use dry pad
+PASS Liquid step number is 3
+PASS Inactive powder completion does not advance liquid
+PASS Unheld pad cannot wipe liquid
+PASS Liquid previous skips powder wetting
+PASS Liquid re-entry still goes straight to wipe
+PASS Shared pad can be selected
+PASS Wrong item cannot wipe liquid
+PASS Dry shared pad completes liquid wipe
+PASS Liquid dispose instruction is step 4
+FAIL Liquid shared-pad disposal reaches completion
+FAIL Previous restores the disposed shared pad
+PASS New powder course restores dry shared pad
+PASS Powder placement pad
+PASS Powder placement cloth
+PASS Powder placement cloth2
+PASS Powder placement fiji water bottle
+PASS Powder placement fiji water bottle 2
+PASS Powder placement bleach
+PASS Powder placement bag
+PASS Powder also uses seven placements
+PASS Powder reaches wetting before wiping
+PASS Powder wetting targets the shared pad
+PASS Wetting requires shared-pad collider
+PASS Pour wets the shared pad
+PASS Powder pour advances to common wipe
+PASS Powder active zone only
+PASS Wet shared pad satisfies powder condition
+PASS Dry shared pad fails powder condition
+PASS Powder instruction number is 4
+PASS Inactive liquid completion does not advance powder
+PASS Powder previous returns to wetting and restores dry material
+PASS Powder re-pour resumes shared wiping

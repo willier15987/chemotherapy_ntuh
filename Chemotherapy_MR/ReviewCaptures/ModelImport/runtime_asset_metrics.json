@@ -1,0 +1,206 @@
+{
+  "assets": [
+    {
+      "name": "BleachBottle",
+      "triangles": 4000,
+      "renderers": 1,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Image_0",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 1253480
+        }
+      ]
+    },
+    {
+      "name": "FoldedCloth",
+      "triangles": 4000,
+      "renderers": 1,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Image_0",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": true,
+          "memory": 1253480
+        }
+      ]
+    },
+    {
+      "name": "Gloves",
+      "triangles": 6000,
+      "renderers": 1,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Image_0",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": true,
+          "memory": 627192
+        }
+      ]
+    },
+    {
+      "name": "HairCap",
+      "triangles": 7999,
+      "renderers": 2,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Image_0",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 627192
+        },
+        {
+          "name": "Image_1",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 627192
+        },
+        {
+          "name": "Image_2",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 627192
+        },
+        {
+          "name": "Image_3",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 627192
+        },
+        {
+          "name": "Image_4",
+          "width": 1024,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": true,
+          "memory": 627192
+        }
+      ]
+    },
+    {
+      "name": "SpillKit",
+      "triangles": 3226,
+      "renderers": 5,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Image_0",
+          "width": 2048,
+          "height": 512,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 1258984
+        }
+      ]
+    },
+    {
+      "name": "WarningSign",
+      "triangles": 2592,
+      "renderers": 1,
+      "meshesReadable": false,
+      "textures": []
+    },
+    {
+      "name": "WasteBags",
+      "triangles": 39593,
+      "renderers": 12,
+      "meshesReadable": false,
+      "textures": [
+        {
+          "name": "Bag_Closed_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Bag_Film_diffuse",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Bag_Open_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Set5_Inner_Bag_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Set5_Outer_Bag_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Set6g_Inner_Bag_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        },
+        {
+          "name": "Set6g_Outer_Bag_baked",
+          "width": 2048,
+          "height": 1024,
+          "format": "ASTC_6x6",
+          "readable": false,
+          "memory": 2502312
+        }
+      ]
+    }
+  ],
+  "bagStates": [
+    {
+      "state": "DoubleOpen",
+      "triangles": 13197,
+      "renderers": 4
+    },
+    {
+      "state": "InnerSealed",
+      "triangles": 13198,
+      "renderers": 4
+    },
+    {
+      "state": "Closed",
+      "triangles": 6599,
+      "renderers": 2
+    }
+  ],
+  "sceneDirty": false,
+  "playing": false
+}

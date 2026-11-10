@@ -1,0 +1,1160 @@
+{
+  "phases": [
+    {
+      "phase": 0,
+      "name": "Phase1_InitialResponse",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 1：初始反應",
+          "body": "發現化療藥物潑灑事件。立即啟動緊急程序，確保人員安全。\n點擊「下一步」開始。",
+          "audio": "Assets/Ace/Audio/P1/P1_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 1,
+          "name": "Step1_WearMask",
+          "title": "步驟1：佩戴 N95 口罩",
+          "body": "請拿起 N95 口罩並佩戴至臉部。",
+          "audio": "Assets/Ace/Audio/P1/P1_1.mp3",
+          "components": [
+            {
+              "type": "WearItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.WearItemHandler\",\"wearableItem\":{\"instanceID\":0}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_MarkZone",
+          "title": "步驟2：確認污染範圍",
+          "body": "觀察地面上的化療藥物潑灑範圍，確認需要處理的污染區域，請勿讓他人進入此區域。",
+          "audio": "Assets/Ace/Audio/P1/P1_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_PlaceWarning",
+          "title": "步驟3：設置警告標誌",
+          "body": "請將警告標誌放置到指定位置，標示化療藥物危險區域。",
+          "audio": "Assets/Ace/Audio/P1/P1_3.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PlaceItemsHandler\",\"zones\":[{\"instanceID\":0},{\"instanceID\":0}]}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_PullCordon",
+          "title": "步驟4：拉設警戒繩",
+          "body": "請拿起警戒繩捲盤，依序繞過四個支柱，建立污染隔離區域。",
+          "audio": "Assets/Ace/Audio/P1/P1_4.mp3",
+          "components": [
+            {
+              "type": "CordonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.CordonHandler\",\"cordonSystem\":{\"instanceID\":0},\"isTeardown\":false}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_Complete",
+          "title": "Phase 1 完成",
+          "body": "初始反應措施已完成！\n即將進入裝備穿著階段。",
+          "audio": "Assets/Ace/Audio/P1/P1_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        }
+      ]
+    },
+    {
+      "phase": 1,
+      "name": "Phase2_PPEDonning",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 2：個人防護裝備穿戴",
+          "body": "此階段為個人防護裝備穿戴練習。觀看示範影片，請按「下一步」開始。",
+          "audio": "Assets/Ace/Audio/P2/P2_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_HairCap",
+          "title": "步驟 1：佩戴髮帽",
+          "body": "請依照示範戴上髮帽。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_1.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"a10c1405f1f9dcb4e9ce8c8a43056593\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step1\"}}",
+              "video": "Assets/Ace/video/00.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_Goggles",
+          "title": "步驟 2：佩戴護目鏡",
+          "body": "請依照示範戴上護目鏡。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"8dfaf73e8c7f7394a9599275fcc4e75e\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step2\"}}",
+              "video": "Assets/Ace/video/01.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_Gown",
+          "title": "步驟 3：穿著防水隔離衣",
+          "body": "請依照示範穿上防水隔離衣。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_3.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"bc0aade71aff5814b85207dde4da571d\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step3\"}}",
+              "video": "Assets/Ace/video/02.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_ShoeCovers",
+          "title": "步驟 4：穿著鞋套",
+          "body": "請依照示範穿上鞋套。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"cc4661a7902ccab4bbda66455665ddaa\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step4\"}}",
+              "video": "Assets/Ace/video/03.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_Gloves",
+          "title": "步驟 5：戴上雙層手套",
+          "body": "請依照示範戴上雙層手套。\n注意：內層手套在袖口內，外層手套包覆袖口外。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"fc7dfc02eeb25764aacd32728abc20af\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step5\"}}",
+              "video": "Assets/Ace/video/04.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 6,
+          "name": "Step6_Complete",
+          "title": "Phase2 PPE 穿戴完成",
+          "body": "PPE 穿戴完成！\n即將進入溢灑處理階段。",
+          "audio": "Assets/Ace/Audio/P2/P2_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Phase3_MaterialPrep",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 3：溢灑處理準備",
+          "body": "準備溢灑處理所需的器材。\n確認器材齊全後，請按「下一步」開始溢灑處理。",
+          "audio": "Assets/Ace/Audio/P3/P3_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 1,
+          "name": "Step1_PlaceItems",
+          "title": "步驟 1：擺放器材",
+          "body": "請將桌上的器材一一拿起，放置到對應的標示位置。",
+          "audio": "Assets/Ace/Audio/P3/P3_1.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PlaceItemsHandler\",\"zones\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}]}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_IdentifySpill",
+          "title": "步驟 2：辨別溢灑類型",
+          "body": "觀察溢灑區域，辨別化療藥品的溢灑類型。\n確認後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P3/P3_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [
+            "liquid_spill_tip",
+            "poeder_spill_tip"
+          ],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_WetLiquidPad",
+          "title": "步驟 3：濕潤看護墊",
+          "body": "請拿起清水瓶，將水倒在吸水看護墊上，使其充分濕潤。",
+          "audio": "Assets/Ace/Audio/P3/P3_3.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PourOnTargetHandler\",\"bottle\":{\"instanceID\":0},\"target\":{\"instanceID\":0},\"targetCollider\":{\"instanceID\":0},\"dryMaterial\":{\"fileID\":2100000,\"guid\":\"f3f3963739aa9c146a4e717dee48d7f9\",\"type\":2},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"aa7427f71caa0a5438881d11baecf6e0\",\"type\":2}}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_AbsorbLiquid",
+          "title": "步驟 4：清潔液體溢灑",
+          "body": "請拿起濕潤的看護墊，在液體溢灑區域上來回擦拭，至藥液完全吸附。",
+          "audio": "Assets/Ace/Audio/P3/P3_4.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.WipeZoneHandler\",\"wipeZone\":{\"instanceID\":0},\"requiredWiper\":{\"instanceID\":0}}}",
+              "video": ""
+            },
+            {
+              "type": "ItemWetCondition",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ItemWetCondition\",\"targetRenderer\":{\"instanceID\":0},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"aa7427f71caa0a5438881d11baecf6e0\",\"type\":2}}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [
+            "liquid_spill_tip"
+          ],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_DisposeLiquidPad",
+          "title": "步驟 5：丟棄吸水看護墊",
+          "body": "請將使用過的吸水看護墊丟入毒性廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P3/P3_5.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "liquid_spill_tip"
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_WetPowderPad",
+          "title": "步驟 3：濕潤看護墊",
+          "body": "請拿起清水瓶，將水倒在吸水看護墊上，使其充分濕潤。",
+          "audio": "Assets/Ace/Audio/P3/P3_6.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PourOnTargetHandler\",\"bottle\":{\"instanceID\":0},\"target\":{\"instanceID\":0},\"targetCollider\":{\"instanceID\":0},\"dryMaterial\":{\"fileID\":2100000,\"guid\":\"f3f3963739aa9c146a4e717dee48d7f9\",\"type\":2},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"aa7427f71caa0a5438881d11baecf6e0\",\"type\":2}}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 7,
+          "name": "Step7_WipePowder",
+          "title": "步驟 4：清潔粉末溢灑",
+          "body": "請拿起濕潤的看護墊，在粉末溢灑區域上來回擦拭，將粉末完全覆蓋清除。",
+          "audio": "Assets/Ace/Audio/P3/P3_7.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.WipeZoneHandler\",\"wipeZone\":{\"instanceID\":0},\"requiredWiper\":{\"instanceID\":0}}}",
+              "video": ""
+            },
+            {
+              "type": "ItemWetCondition",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ItemWetCondition\",\"targetRenderer\":{\"instanceID\":0},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"aa7427f71caa0a5438881d11baecf6e0\",\"type\":2}}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [
+            "poeder_spill_tip"
+          ],
+          "hide": []
+        },
+        {
+          "index": 8,
+          "name": "Step8_DisposePowderPad",
+          "title": "步驟 5：丟棄吸水看護墊",
+          "body": "請將使用過的吸水看護墊丟入毒性廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P3/P3_8.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            },
+            {
+              "type": "ScenarioStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.ScenarioStep\",\"scenario\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "poeder_spill_tip"
+          ]
+        },
+        {
+          "index": 9,
+          "name": "Step9_Complete",
+          "title": "Phase3 溢灑處理完成",
+          "body": "溢灑處理完成！\n即將進入清潔消毒階段。",
+          "audio": "Assets/Ace/Audio/P3/P3_9.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Phase4_Decontamination",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 4：清潔處理",
+          "body": "清水清潔與化學去活性\n請按「下一步」開始清潔處理。",
+          "audio": "Assets/Ace/Audio/P4/P4_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 1,
+          "name": "Step1_WetCloth",
+          "title": "步驟 1：沾濕抹布",
+          "body": "請拿起清水瓶，將水倒在抹布上，以不滴水為原則。",
+          "audio": "Assets/Ace/Audio/P4/P4_1.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PourOnTargetHandler\",\"bottle\":{\"instanceID\":0},\"target\":{\"instanceID\":0},\"targetCollider\":{\"instanceID\":0},\"dryMaterial\":{\"fileID\":2100000,\"guid\":\"0f5b627396ce1cc469df476083f420bb\",\"type\":2},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"21ff11c4517dbd14c945988fc74ae063\",\"type\":2}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_WipeClean",
+          "title": "步驟 2：清水擦拭",
+          "body": "請拿起清水抹布，由外向內擦拭。",
+          "audio": "Assets/Ace/Audio/P4/P4_2.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.WipeZoneHandler\",\"wipeZone\":{\"instanceID\":0},\"requiredWiper\":{\"instanceID\":0}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_DisposeCloth1",
+          "title": "步驟 3：丟棄抹布",
+          "body": "擦拭完畢後，丟入標有有毒性廢棄物雙層塑膠袋。",
+          "audio": "Assets/Ace/Audio/P4/P4_3.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_AddBleach",
+          "title": "步驟 4：加入漂白錠",
+          "body": "拿起漂白錠，全數倒入500c.c清水中。",
+          "audio": "Assets/Ace/Audio/P4/P4_4.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PourOnTargetHandler\",\"bottle\":{\"instanceID\":0},\"target\":{\"instanceID\":0},\"targetCollider\":{\"instanceID\":0},\"dryMaterial\":{\"fileID\":2100000,\"guid\":\"93712fd2a019a8747a9b927c20ff5011\",\"type\":2},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"37f7e5916f011c740aaa2e47a40df0ac\",\"type\":2}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_ShakeMix",
+          "title": "步驟 5：均勻搖晃",
+          "body": "搖晃均勻後，即可得到濃度2%漂白水。",
+          "audio": "Assets/Ace/Audio/P4/P4_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 6,
+          "name": "Step6_WetClothBleach",
+          "title": "步驟 6：抹布沾濕漂白水",
+          "body": "請拿起2%漂白水，將抹布2沾漂白水，以不滴水為原則。",
+          "audio": "Assets/Ace/Audio/P4/P4_6.mp3",
+          "components": [
+            {
+              "type": "PourOnTargetHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PourOnTargetHandler\",\"bottle\":{\"instanceID\":0},\"target\":{\"instanceID\":0},\"targetCollider\":{\"instanceID\":0},\"dryMaterial\":{\"fileID\":2100000,\"guid\":\"0f5b627396ce1cc469df476083f420bb\",\"type\":2},\"wetMaterial\":{\"fileID\":2100000,\"guid\":\"90ad0eb548ad483438c26091b34d8a5e\",\"type\":2}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 7,
+          "name": "Step7_WipeBleach",
+          "title": "步驟 7：漂白水擦拭",
+          "body": "使用沾漂白水之抹布清潔現場，由外向內擦拭。",
+          "audio": "Assets/Ace/Audio/P4/P4_7.mp3",
+          "components": [
+            {
+              "type": "WipeZoneHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.WipeZoneHandler\",\"wipeZone\":{\"instanceID\":0},\"requiredWiper\":{\"instanceID\":0}}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 8,
+          "name": "Step8_DisposeCloth2",
+          "title": "步驟 8：丟棄漂白水抹布",
+          "body": "擦拭完畢後，丟入標有有毒性廢棄物雙層塑膠袋。",
+          "audio": "Assets/Ace/Audio/P4/P4_8.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 9,
+          "name": "Step9_WaitDeactivate",
+          "title": "步驟 9：去除活性",
+          "body": "確保表面有漂白水覆蓋保持濕潤，等待10分鐘去除活性。",
+          "audio": "Assets/Ace/Audio/P4/P4_9.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 10,
+          "name": "Step10_Complete",
+          "title": "Phase4 清潔處理完成",
+          "body": "清潔處理完成！\n即將裝備脫除階段。",
+          "audio": "Assets/Ace/Audio/P4/P4_10.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Phase5_PPEDoffing",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Intro",
+          "title": "Phase 5：個人防護裝備脫除",
+          "body": "此階段為個人防護裝備脫除練習，所有防護裝備脫除後皆須丟入標有毒性廢棄物之雙層塑膠袋中。觀看示範影片，請按「下一步」開始。",
+          "audio": "Assets/Ace/Audio/P2/P2_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Step1_OutterGloves",
+          "title": "步驟 1：脫下外層手套",
+          "body": "請依照示範脫下外層手套。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"fc7dfc02eeb25764aacd32728abc20af\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step5\"}}",
+              "video": "Assets/Ace/video/04.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_Goggles",
+          "title": "步驟 2：脫下護目鏡",
+          "body": "請依照示範脫下護目鏡。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_2.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"8dfaf73e8c7f7394a9599275fcc4e75e\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step2\"}}",
+              "video": "Assets/Ace/video/01.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_HairCap",
+          "title": "步驟 3：脫下髮帽",
+          "body": "請依照示範脫下髮帽。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_1.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"a10c1405f1f9dcb4e9ce8c8a43056593\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step1\"}}",
+              "video": "Assets/Ace/video/00.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_Gown",
+          "title": "步驟 4：脫除防水隔離衣",
+          "body": "請依照示範脫除防水隔離衣。\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_3.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"bc0aade71aff5814b85207dde4da571d\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step3\"}}",
+              "video": "Assets/Ace/video/02.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_ShoeCovers",
+          "title": "步驟 5：脫下鞋套",
+          "body": "請依照示範脫下鞋套。\n脫下鞋套後即可離開防護區！\n完成後按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"cc4661a7902ccab4bbda66455665ddaa\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step4\"}}",
+              "video": "Assets/Ace/video/03.mp4"
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 6,
+          "name": "Step6_Complete",
+          "title": "Phase5 PPE 脫除完成",
+          "body": "PPE 脫除完成！\n請按「下一步」繼續。",
+          "audio": "Assets/Ace/Audio/P2/P2_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Phase6_FinalCleanup",
+      "steps": [
+        {
+          "index": 0,
+          "name": "Step0_Timer",
+          "title": "Phase6：去活性完成",
+          "body": "10 分鐘已過，去活性程序完成，請繼續後續處理步驟。",
+          "audio": "Assets/Ace/Audio/P6/P6_0.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 1,
+          "name": "Step1_TeardownCordon",
+          "title": "步驟1：撤除警戒線",
+          "body": "收起警戒帶，將警戒線收回。",
+          "audio": "Assets/Ace/Audio/P6/P6_1.mp3",
+          "components": [
+            {
+              "type": "CordonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.CordonHandler\",\"cordonSystem\":{\"instanceID\":0},\"isTeardown\":true}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 2,
+          "name": "Step2_DisposeTape",
+          "title": "步驟2：丟棄警戒帶",
+          "body": "將收好的警戒帶放入毒性廢棄物袋中。",
+          "audio": "Assets/Ace/Audio/P6/P6_2.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 3,
+          "name": "Step3_SealInnerBag",
+          "title": "步驟3：內層塑膠袋束口",
+          "body": "將內層毒性廢棄物袋束口綁緊，確認無滲漏後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_3.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::UIHandler\",\"uiTip\":{\"instanceID\":0},\"tipTitle\":\"廢棄物袋綁緊\",\"tipContent\":\"將內層毒性廢棄物袋束口綁緊，確認無滲漏後點擊下一步。\",\"uiPosition\":{\"instanceID\":0}}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":0}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 4,
+          "name": "Step4_RemoveInnerGloves",
+          "title": "步驟4：脫去內層手套",
+          "body": "依照影片示範，小心脫去內層手套，避免污染手部，完成後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_4.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "VideoAnimStep",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.VideoAnimStep\",\"videoPlayer\":{\"instanceID\":0},\"clip\":{\"fileID\":32900000,\"guid\":\"cc4661a7902ccab4bbda66455665ddaa\",\"type\":3},\"showAvatar\":false,\"avatarAnimator\":{\"instanceID\":0},\"animTrigger\":\"step4\"}}",
+              "video": "Assets/Ace/video/03.mp4"
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [
+            "ContentUIExample-VideoPlayer",
+            "animal_people_wolf_1_SimpleMovement"
+          ],
+          "hide": []
+        },
+        {
+          "index": 5,
+          "name": "Step5_WearNewGloves",
+          "title": "步驟5：換上新手套",
+          "body": "戴上一雙全新的清潔手套，準備處理外層廢棄物袋。",
+          "audio": "Assets/Ace/Audio/P6/P6_5.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": [
+            "animal_people_wolf_1_SimpleMovement",
+            "ContentUIExample-VideoPlayer"
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Step6_SealOuterBag",
+          "title": "步驟6：外層塑膠袋束口",
+          "body": "將外層毒性廢棄物袋束口綁緊，確認雙層包裝皆已密封。",
+          "audio": "Assets/Ace/Audio/P6/P6_6.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":1}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 7,
+          "name": "Step7_DisposeBag",
+          "title": "步驟7：丟棄廢棄物袋",
+          "body": "將雙層廢棄物袋放至院內指定的化療廢棄物收集桶。",
+          "audio": "Assets/Ace/Audio/P6/P6_7.mp3",
+          "components": [
+            {
+              "type": "DisposeItemHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.DisposeItemHandler\",\"item\":{\"instanceID\":0},\"wasteBagTarget\":{\"instanceID\":0},\"snapDistance\":0.20000000298023225,\"lockOnReset\":false}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 8,
+          "name": "Step8_RemoveEquip",
+          "title": "步驟8：脫去裝備",
+          "body": "脫去 N95 口罩，將 N95 口罩丟入毒性廢棄物垃圾桶，接著脫去手套，將手套放入毒性廢棄物垃圾桶。完成裝備去除。",
+          "audio": "Assets/Ace/Audio/P6/P6_8.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::UIHandler\",\"uiTip\":{\"instanceID\":0},\"tipTitle\":\"脫去裝備\",\"tipContent\":\"脫去 N95 口罩，將 N95 口罩丟入毒性廢棄物垃圾桶，接著脫去手套，將手套放入毒性廢棄物垃圾桶。完成裝備去除。\",\"uiPosition\":{\"instanceID\":0}}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 9,
+          "name": "Step9_WashHands",
+          "title": "步驟9：正確洗手",
+          "body": "以七步洗手法徹底清洗雙手至少 20 秒，完成後點擊下一步。",
+          "audio": "Assets/Ace/Audio/P6/P6_9.mp3",
+          "components": [
+            {
+              "type": "UIHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::UIHandler\",\"uiTip\":{\"instanceID\":0},\"tipTitle\":\"七步驟洗手\",\"tipContent\":\"以七步洗手法徹底清洗雙手至少 20 秒，完成後點擊下一步。\",\"uiPosition\":{\"instanceID\":0}}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 10,
+          "name": "Step10_RemoveSign",
+          "title": "步驟10：撤除警示牌",
+          "body": "回到現場，將化療溢灑警示牌收起，放回原來的存放位置。",
+          "audio": "Assets/Ace/Audio/P6/P6_10.mp3",
+          "components": [
+            {
+              "type": "PlaceItemsHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.PlaceItemsHandler\",\"zones\":[{\"instanceID\":0},{\"instanceID\":0}]}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 11,
+          "name": "Step11_ContactCleaner",
+          "title": "步驟11：聯絡清潔人員",
+          "body": "聯絡清潔人員，通知進行污染區域的一般清潔作業。",
+          "audio": "Assets/Ace/Audio/P6/P6_11.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        },
+        {
+          "index": 12,
+          "name": "Step12_Report",
+          "title": "步驟12：完成通報",
+          "body": "向機關主管通報事件經過，並依規定填寫異常事件通報表，完成本次化療藥品溢灑處理。",
+          "audio": "Assets/Ace/Audio/P6/P6_12.mp3",
+          "components": [
+            {
+              "type": "NextButtonHandler",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.NextButtonHandler\"}}",
+              "video": ""
+            },
+            {
+              "type": "StepModelState",
+              "fields": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.StepModelState\",\"target\":{\"instanceID\":0},\"state\":2}}",
+              "video": ""
+            }
+          ],
+          "show": [],
+          "hide": []
+        }
+      ]
+    }
+  ],
+  "monitors": [
+    {
+      "name": "CordonBoundaryMonitor",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Ace.Tutorial.CordonBoundaryMonitor\",\"cordon\":{\"instanceID\":0},\"head\":{\"instanceID\":0},\"releaseStep\":{\"instanceID\":0},\"margin\":0.30000001192092898,\"exitDelay\":0.5,\"warningPanel\":{\"instanceID\":0},\"warningText\":{\"instanceID\":0},\"panelDistance\":0.6000000238418579,\"followSpeed\":8.0,\"warningMessage\":\"您已離開警戒區！\\n脫除鞋套前不可離開，請立即回到警戒線內。\",\"warningClip\":{\"instanceID\":0},\"repeatInterval\":2.0,\"volume\":0.800000011920929}}"
+    }
+  ],
+  "completion": "您已完成化療藥品溢灑處理的完整流程。重點回顧：\n1. 立即戴上 N95，設立警示牌與警戒線，管制人員走動。\n2. 依序穿戴髮帽、護目鏡、防水隔離衣、鞋套、雙層手套（內層在袖口內，外層包覆袖口）。\n3. 以吸水看護墊吸附溢灑物；粉末需先將看護墊沾濕。用過的物品丟入毒性廢棄物雙層塑膠袋。\n4. 先以清水、再以 2% 漂白水由外向內擦拭，保持濕潤靜置 10 分鐘去活性。\n5. 依序脫除外層手套、護目鏡、髮帽、隔離衣、鞋套，之後才可跨出污染區。\n6. 撤除警戒線、束緊雙層廢棄袋、洗手、撤除警示牌、聯絡清潔人員並完成異常事件通報；若有人員受傷，需另行完成職災通報。"
+}

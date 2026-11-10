@@ -1,0 +1,895 @@
+{
+  "objects": [
+    {
+      "name": "DeskTrashBin",
+      "path": "Ace/Phase3/DeskTrashBin",
+      "active": false,
+      "position": "(-0.152, -0.034, 2.277)",
+      "rotation": "(0.0, 0.0, 0.0)",
+      "scale": "(1.500, 1.500, 1.500)",
+      "components": [
+        "Transform",
+        "BoxCollider",
+        "Rigidbody",
+        "Grabbable",
+        "HandGrabInteractable",
+        "ModelStateController"
+      ],
+      "texts": [],
+      "renderers": [
+        {
+          "name": "Set6g_Inner_Bag",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.32, 2.30), Extents: (0.23, 0.32, 0.15)",
+          "mesh": "Mesh.032"
+        },
+        {
+          "name": "Set6g_Inner_Bag_String",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.61, 2.30), Extents: (0.17, 0.02, 0.15)",
+          "mesh": "Mesh.033"
+        },
+        {
+          "name": "Set6g_Outer_Bag",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.29, 2.30), Extents: (0.24, 0.29, 0.18)",
+          "mesh": "Mesh.040"
+        },
+        {
+          "name": "Set6g_Outer_Bag_String",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.56, 2.30), Extents: (0.19, 0.01, 0.17)",
+          "mesh": "Mesh.041"
+        },
+        {
+          "name": "Set5_Inner_Bag",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.32, 2.31), Extents: (0.18, 0.32, 0.13)",
+          "mesh": "Mesh.016"
+        },
+        {
+          "name": "Set5_Inner_Bag_Knot",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.53, 2.31), Extents: (0.04, 0.04, 0.04)",
+          "mesh": "Mesh.017"
+        },
+        {
+          "name": "Set5_Outer_Bag",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.26, 2.30), Extents: (0.24, 0.26, 0.18)",
+          "mesh": "Mesh.024"
+        },
+        {
+          "name": "Set5_Outer_Bag_String",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.50, 2.30), Extents: (0.16, 0.01, 0.15)",
+          "mesh": "Mesh.025"
+        },
+        {
+          "name": "Bag_Closed",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.24, 2.30), Extents: (0.17, 0.24, 0.15)",
+          "mesh": "Mesh"
+        },
+        {
+          "name": "Bag_Closed_Knot",
+          "active": false,
+          "bounds": "Center: (-0.15, 0.40, 2.28), Extents: (0.03, 0.03, 0.03)",
+          "mesh": "Mesh.001"
+        }
+      ]
+    },
+    {
+      "name": "UI_NextBtn",
+      "path": "ContentRoot/UI_NextBtn",
+      "active": true,
+      "position": "(-0.481, 1.343, 0.550)",
+      "rotation": "(0.0, 0.0, 0.0)",
+      "scale": "(2.000, 2.000, 2.000)",
+      "components": [
+        "Transform",
+        "PokeInteractable",
+        "PointableCanvas",
+        "RayInteractable",
+        "AudioSource",
+        "PointableCanvasUnityEventWrapper",
+        "UIStepController"
+      ],
+      "texts": [
+        {
+          "name": "Title",
+          "text": "Dialog",
+          "rect": "(x:-183.42, y:-20.67, width:366.84, height:41.33)",
+          "font": 42.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "SubTitle (2)",
+          "text": "1 Button",
+          "rect": "(x:-183.42, y:-20.67, width:366.84, height:41.33)",
+          "font": 18.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "確認",
+          "rect": "(x:-36.92, y:-13.00, width:73.83, height:26.00)",
+          "font": 28.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "SubTitle (3)",
+          "text": "2 Buttons",
+          "rect": "(x:-183.42, y:-20.67, width:366.84, height:41.33)",
+          "font": 18.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "TitleTextLabel",
+          "text": "Title Text Label",
+          "rect": "(x:-160.00, y:-12.00, width:320.00, height:24.00)",
+          "font": 20.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "BodyText",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua temet.",
+          "rect": "(x:-160.00, y:-21.80, width:320.00, height:43.60)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Label",
+          "text": "Label",
+          "rect": "(x:-20.00, y:-7.00, width:40.00, height:14.00)",
+          "font": 14.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        },
+        {
+          "name": "Subtitle",
+          "text": "Subtitle",
+          "rect": "(x:-20.00, y:-6.00, width:40.00, height:12.00)",
+          "font": 11.0,
+          "scale": "(0.001, 0.001, 0.001)"
+        }
+      ],
+      "renderers": []
+    },
+    {
+      "name": "Step6_SealOuterBag",
+      "path": "Ace/TutorialRoot/Phase6_FinalCleanup/Step6_SealOuterBag",
+      "active": true,
+      "position": "(0.000, 0.186, 0.000)",
+      "rotation": "(0.0, 0.0, 0.0)",
+      "scale": "(1.000, 1.000, 1.000)",
+      "components": [
+        "Transform",
+        "StepController",
+        "NextButtonHandler",
+        "StepModelState"
+      ],
+      "texts": [],
+      "renderers": []
+    },
+    {
+      "name": "Step3_SealInnerBag",
+      "path": "Ace/TutorialRoot/Phase6_FinalCleanup/Step3_SealInnerBag",
+      "active": true,
+      "position": "(0.000, 0.186, 0.000)",
+      "rotation": "(0.0, 0.0, 0.0)",
+      "scale": "(1.000, 1.000, 1.000)",
+      "components": [
+        "Transform",
+        "StepController",
+        "UIHandler",
+        "StepModelState"
+      ],
+      "texts": [],
+      "renderers": []
+    },
+    {
+      "name": "Container",
+      "path": "Ace/Phase3/placeObjs/Container",
+      "active": true,
+      "position": "(-0.742, 1.033, 0.333)",
+      "rotation": "(270.0, 90.0, 0.0)",
+      "scale": "(0.070, 0.070, 0.070)",
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer",
+        "MeshCollider",
+        "Rigidbody"
+      ],
+      "texts": [
+        {
+          "name": "Text (TMP)",
+          "text": "水",
+          "rect": "(x:-10.00, y:-2.50, width:20.00, height:5.00)",
+          "font": 36.0,
+          "scale": "(0.007, 0.007, 0.007)"
+        },
+        {
+          "name": "Text (TMP)",
+          "text": "水2",
+          "rect": "(x:-10.00, y:-2.50, width:20.00, height:5.00)",
+          "font": 36.0,
+          "scale": "(0.007, 0.007, 0.007)"
+        },
+        {
+          "name": "Text (TMP)",
+          "text": "看護墊",
+          "rect": "(x:-10.00, y:-2.50, width:20.00, height:5.00)",
+          "font": 36.0,
+          "scale": "(0.009, 0.009, 0.009)"
+        },
+        {
+          "name": "Text (TMP)",
+          "text": "布1",
+          "rect": "(x:-10.00, y:-2.50, width:20.00, height:5.00)",
+          "font": 36.0,
+          "scale": "(0.009, 0.009, 0.009)"
+        },
+        {
+          "name": "Text (TMP)",
+          "text": "布2",
+          "rect": "(x:-10.00, y:-2.50, width:20.00, height:5.00)",
+          "font": 36.0,
+          "scale": "(0.170, 0.017, 0.170)"
+        },
+        {
+          "name": "BleachLabel",
+          "text": "漂白錠",
+          "rect": "(x:-0.03, y:-0.02, width:0.07, height:0.04)",
+          "font": 0.2,
+          "scale": "(1.000, 1.000, 1.000)"
+        }
+      ],
+      "renderers": [
+        {
+          "name": "fiji water bottle",
+          "active": true,
+          "bounds": "Center: (-0.82, 1.08, 0.18), Extents: (0.04, 0.09, 0.04)",
+          "mesh": "Body"
+        },
+        {
+          "name": "water bottle cap",
+          "active": true,
+          "bounds": "Center: (-0.82, 1.18, 0.18), Extents: (0.02, 0.02, 0.02)",
+          "mesh": "Cap"
+        },
+        {
+          "name": "water",
+          "active": true,
+          "bounds": "Center: (-0.82, 1.08, 0.18), Extents: (0.03, 0.09, 0.03)",
+          "mesh": "Body"
+        },
+        {
+          "name": "Label",
+          "active": true,
+          "bounds": "Center: (-0.82, 1.06, 0.16), Extents: (0.04, 0.03, 0.02)",
+          "mesh": "Label"
+        },
+        {
+          "name": "fiji water bottle 2",
+          "active": true,
+          "bounds": "Center: (-0.68, 1.08, 0.18), Extents: (0.04, 0.09, 0.04)",
+          "mesh": "Body"
+        },
+        {
+          "name": "water bottle cap",
+          "active": true,
+          "bounds": "Center: (-0.68, 1.18, 0.18), Extents: (0.02, 0.02, 0.02)",
+          "mesh": "Cap"
+        },
+        {
+          "name": "water",
+          "active": true,
+          "bounds": "Center: (-0.68, 1.08, 0.18), Extents: (0.03, 0.09, 0.03)",
+          "mesh": "Body"
+        },
+        {
+          "name": "Label",
+          "active": true,
+          "bounds": "Center: (-0.68, 1.06, 0.16), Extents: (0.04, 0.03, 0.02)",
+          "mesh": "Label"
+        },
+        {
+          "name": "pad_sim",
+          "active": true,
+          "bounds": "Center: (-0.77, 1.04, 0.44), Extents: (0.09, 0.01, 0.08)",
+          "mesh": "Tower"
+        },
+        {
+          "name": "cloth_sim",
+          "active": true,
+          "bounds": "Center: (-0.76, 1.14, 0.32), Extents: (0.09, 0.01, 0.09)",
+          "mesh": "FoldedClothUnit"
+        },
+        {
+          "name": "clothe2_sim",
+          "active": true,
+          "bounds": "Center: (-0.76, 1.18, 0.35), Extents: (0.09, 0.01, 0.09)",
+          "mesh": "FoldedClothUnit"
+        },
+        {
+          "name": "Model",
+          "active": true,
+          "bounds": "Center: (-0.64, 1.03, 0.33), Extents: (0.04, 0.07, 0.04)",
+          "mesh": "PillFlask"
+        },
+        {
+          "name": "Bag_Open",
+          "active": true,
+          "bounds": "Center: (-0.75, 1.03, 0.28), Extents: (0.04, 0.04, 0.03)",
+          "mesh": "Mesh.008"
+        },
+        {
+          "name": "Bag_Open_String",
+          "active": true,
+          "bounds": "Center: (-0.75, 1.06, 0.28), Extents: (0.03, 0.00, 0.03)",
+          "mesh": "Mesh.009"
+        },
+        {
+          "name": "sign_placeZone",
+          "active": true,
+          "bounds": "Center: (-0.72, 1.01, 0.38), Extents: (0.05, 0.01, 0.05)",
+          "mesh": "Cube"
+        },
+        {
+          "name": "sign_placeZone2",
+          "active": true,
+          "bounds": "Center: (-0.72, 1.01, 0.22), Extents: (0.05, 0.01, 0.05)",
+          "mesh": "Cube"
+        },
+        {
+          "name": "SpillKit_Part_0",
+          "active": true,
+          "bounds": "Center: (-0.70, 1.05, 0.33), Extents: (0.14, 0.09, 0.22)",
+          "mesh": "Object_0"
+        },
+        {
+          "name": "SpillKit_Part_1",
+          "active": true,
+          "bounds": "Center: (-0.70, 1.06, 0.54), Extents: (0.08, 0.02, 0.00)",
+          "mesh": "Object_1"
+        },
+        {
+          "name": "SpillKit_Part_2",
+          "active": true,
+          "bounds": "Center: (-0.57, 1.10, 0.33), Extents: (0.01, 0.03, 0.11)",
+          "mesh": "Object_2"
+        },
+        {
+          "name": "SpillKit_Part_3",
+          "active": true,
+          "bounds": "Center: (-0.83, 1.10, 0.33), Extents: (0.01, 0.03, 0.11)",
+          "mesh": "Object_3"
+        },
+        {
+          "name": "SpillKit_Part_4",
+          "active": true,
+          "bounds": "Center: (-0.86, 1.10, 0.33), Extents: (0.06, 0.14, 0.23)",
+          "mesh": "Object_4"
+        }
+      ]
+    }
+  ],
+  "grabbables": [
+    {
+      "name": "bag",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "wraningObj2",
+      "active": false,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "reel",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        },
+        {
+          "type": "InteractableUnityEventWrapper",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "banner sign toxic (1)",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "cloth",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "DeskTrashBin",
+      "active": false,
+      "enabled": false,
+      "rb": "kinematic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "ScenePlacementHandle",
+      "active": false,
+      "enabled": false,
+      "rb": "none",
+      "gravity": false,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "RayInteractable",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "bleach",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "cloth2",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "N95",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "pad",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "fiji water bottle 2",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "wraningObj",
+      "active": false,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "banner sign toxic",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "fiji water bottle",
+      "active": true,
+      "enabled": true,
+      "rb": "dynamic",
+      "gravity": true,
+      "target": "default",
+      "interactables": [
+        {
+          "type": "HandGrabInteractable",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
