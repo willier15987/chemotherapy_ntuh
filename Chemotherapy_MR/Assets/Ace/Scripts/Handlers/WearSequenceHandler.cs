@@ -9,8 +9,19 @@ namespace Ace.Tutorial
     /// 學員把還沒輪到的物品拿到穿戴位置時，跳出順序錯誤提示並播放提示音（物品不會戴上）。
     /// 面板只顯示件數，不提示下一件是什麼；順序寫在開場說明，影片也有示範。
     /// </summary>
-    public class WearSequenceHandler : MonoBehaviour, IStepHandler
+    public class WearSequenceHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
+        /// <summary>
+        /// 標出所有還沒穿上的裝備（不只下一件）：2026-11-10 使用者決定穿戴中不提示下一件是什麼，
+        /// 順序是學習重點，引導只告訴學員裝備在哪裡。拿在手上的不標。
+        /// </summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (!_listening || items == null) return;
+            foreach (var item in items)
+                if (item != null && !item.IsWorn && !GuideUtil.IsHeld(item.gameObject)) GuideUtil.Add(targets, item);
+        }
+
         [Tooltip("依正確穿戴順序排列")]
         [SerializeField] private WearableItem[] items;
 

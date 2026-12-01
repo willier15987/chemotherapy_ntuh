@@ -7,7 +7,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// 水瓶倒到指定目標後，目標材質變為 wetMaterial → 觸發完成。
     /// </summary>
-    public class PourOnTargetHandler : MonoBehaviour, IStepHandler
+    public class PourOnTargetHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private PourableBottle bottle;
         [Tooltip("要切換材質的物件（Renderer 在自身或子物件）")]
@@ -18,6 +18,15 @@ namespace Ace.Tutorial
         [SerializeField] private Material wetMaterial;
 
         public event Action OnComplete;
+
+        /// <summary>瓶子沒拿著就標瓶子，拿著就標要倒的目標（標在目標的碰撞體上，例：瓶內液體 → 那個瓶子）。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (bottle == null || target == null) return;
+            Component aim = ResolveTargetCollider();
+            if (aim == null) aim = target.transform;
+            GuideUtil.ToolThenTarget(targets, bottle.gameObject, aim);
+        }
 
         private Renderer _targetRenderer;
 

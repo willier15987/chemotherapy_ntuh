@@ -7,7 +7,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// WipeZone 完成後觸發 Step 完成。
     /// </summary>
-    public class WipeZoneHandler : MonoBehaviour, IStepHandler
+    public class WipeZoneHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private WipeZone wipeZone;
         [Tooltip("選填：共用看護墊操作在粉末情境使用此區域；其他步驟留空")]
@@ -57,6 +57,14 @@ namespace Ace.Tutorial
         }
 
         private void HandleCellCleaned(int index) => UpdateProgress();
+
+        /// <summary>抹布／看護墊沒拿著就標它，拿著就標擦拭區。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (_activeZone == null || _activeZone.IsComplete) return;
+            if (requiredWiper == null) GuideUtil.Add(targets, _activeZone);
+            else GuideUtil.ToolThenTarget(targets, requiredWiper, _activeZone);
+        }
 
         private void UpdateProgress()
         {

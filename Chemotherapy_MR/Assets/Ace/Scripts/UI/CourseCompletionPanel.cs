@@ -75,8 +75,7 @@ namespace Ace.Tutorial
         {
             if (panel == null || head == null || displayArea == null) return;
             Vector3 forward = head.forward;
-            Vector3 up = Mathf.Abs(Vector3.Dot(forward, Vector3.up)) > 0.99f ? head.up : Vector3.up;
-            Quaternion rotation = Quaternion.LookRotation(forward, up);
+            Quaternion rotation = UiFacing.Upright(forward, head.up);
             Vector3 center = head.position + forward * distance + Vector3.down * drop;
             float t = snap ? 1f : 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
             var root = panel.transform;

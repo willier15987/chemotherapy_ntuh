@@ -65,7 +65,7 @@ namespace Ace.Tutorial
         {
             if (head == null) return;
             Vector3 targetPos = head.position + head.forward * distance - head.up * drop;
-            Quaternion targetRot = Quaternion.LookRotation(targetPos - head.position, Vector3.up);
+            Quaternion targetRot = UiFacing.Upright(targetPos - head.position, head.up);
             if (snap)
             {
                 transform.SetPositionAndRotation(targetPos, targetRot);

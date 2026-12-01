@@ -5,7 +5,8 @@ namespace Ace.Tutorial
 {
     /// <summary>
     /// 警戒線封閉後，完成 PPE 穿戴前須留在線外；穿戴完成可進入，
-    /// 首次進入後直到脫除鞋套完成前須留在線內。
+    /// 首次進入後直到脫除鞋套完成前須留在線內；鞋套脫除後必須離開，直到警戒線撤除前不可再待在線內
+    /// （2026-11-11 使用者要求，SOP「脫除鞋套後方可跨出污染區」）。
     /// 頭部越界超過容錯距離與持續時間時，顯示警告並重複播放警示音。
     ///
     /// 直接輪詢 CordonSystem 與教案進度，不依賴步驟事件，上一步、重來、Debug 跳步都會自動正確。
@@ -19,7 +20,8 @@ namespace Ace.Tutorial
 
         [Tooltip("完成這一步後才可進入警戒區（Phase2 依序穿戴 PPE）")]
         [SerializeField] private StepController entryStep;
-        [Tooltip("完成這一步之後就可以離開警戒區（Phase5 依序脫除 PPE，鞋套最後脫）。留空 = 撤除警戒線前都不可離開")]
+        [Tooltip("完成這一步（Phase5 依序脫除 PPE，鞋套最後脫）之後必須離開警戒區，撤除警戒線前不可再留在線內。" +
+                 "留空 = 撤除警戒線前都不可離開")]
         [SerializeField] private StepController releaseStep;
 
         [Header("判定")]
@@ -27,6 +29,8 @@ namespace Ace.Tutorial
         [SerializeField] private float margin = 0.3f;
         [Tooltip("連續在線外多久（秒）才開始警告，避免追蹤抖動造成閃爍")]
         [SerializeField] private float exitDelay = 0.5f;
+        [Tooltip("脫除步驟按下一步後，給學員跨出警戒線的時間（秒）；之後還在線內才警告")]
+        [SerializeField] private float exitGrace = 3f;
 
         [Header("警告面板")]
         [SerializeField] private GameObject warningPanel;
@@ -37,6 +41,8 @@ namespace Ace.Tutorial
             "您已離開警戒區！\n脫除鞋套前不可離開，請立即回到警戒線內。";
         [SerializeField, TextArea(2, 4)] private string entryWarningMessage =
             "PPE 尚未依序穿戴完成，請勿進入溢灑區！\n請先退回警戒線外，完成全部穿戴步驟後再進入。";
+        [SerializeField, TextArea(2, 4)] private string exitRequiredMessage =
+            "鞋套已脫除，不可再留在警戒區內！\n請立即跨出警戒線。";
 
         [Header("警示音")]
         [Tooltip("留空時使用程式產生的雙音嗶聲")]
@@ -56,8 +62,15 @@ namespace Ace.Tutorial
             !TutorialManager.Instance.HasPassed(entryStep);
 
         /// <summary>目前是否必須留在警戒線內</summary>
-        public bool IsConfined => MonitoringActive && !IsEntryRestricted && _hasEntered &&
-            !(releaseStep != null && TutorialManager.Instance.HasPassed(releaseStep));
+        public bool IsConfined => MonitoringActive && !IsEntryRestricted && _hasEntered && !ReleasePassed;
+
+        /// <summary>鞋套已脫除、警戒線尚未撤除：必須留在線外</summary>
+        public bool IsExitRequired => MonitoringActive && ReleasePassed;
+
+        private bool ReleasePassed => releaseStep != null && TutorialManager.Instance.HasPassed(releaseStep);
+
+        // 規則：0 無限制、1 未穿完須在線外、2 須留在線內、3 鞋套已脫須在線外
+        private const int RuleNone = 0, RuleStayOutBeforePpe = 1, RuleStayIn = 2, RuleStayOutAfterDoffing = 3;
 
         private AudioSource _audio;
         private float _outsideTime;
@@ -66,6 +79,7 @@ namespace Ace.Tutorial
         private Vector3[] _corners;
         private bool _hasEntered;
         private int _lastRule;
+        private float _ruleSince;
 
         private void Awake()
         {
@@ -94,21 +108,28 @@ namespace Ace.Tutorial
             // 脫除鞋套後保留歷史，回退步驟時可恢復不得離開的限制。
             if (MonitoringActive && !IsEntryRestricted && inside && distance > margin) _hasEntered = true;
 
-            int rule = IsEntryRestricted ? 1 : IsConfined ? 2 : 0;
+            int rule = IsEntryRestricted ? RuleStayOutBeforePpe
+                     : IsConfined ? RuleStayIn
+                     : IsExitRequired ? RuleStayOutAfterDoffing
+                     : RuleNone;
             if (rule != _lastRule)
             {
                 _lastRule = rule;
+                _ruleSince = Time.time;
                 _outsideTime = 0f;
                 SetWarning(false);
             }
-            bool violation = head != null && (rule == 1 ? inside : rule == 2 && !inside);
+            bool mustBeOutside = rule == RuleStayOutBeforePpe || rule == RuleStayOutAfterDoffing;
+            bool violation = head != null && (mustBeOutside ? inside : rule == RuleStayIn && !inside);
+            // 脫除步驟剛確認時學員多半還站在線內，先給時間跨出去
+            if (rule == RuleStayOutAfterDoffing && Time.time - _ruleSince < exitGrace) violation = false;
             _outsideTime = violation && distance > margin ? _outsideTime + Time.deltaTime : 0f;
 
             bool warn = _outsideTime >= exitDelay;
             if (warn != IsWarning) SetWarning(warn);
             if (!IsWarning) return;
 
-            UpdateText(distance, rule == 1);
+            UpdateText(distance, rule);
             FollowView(false);
             if (Time.time >= _nextBeepTime)
             {
@@ -130,22 +151,24 @@ namespace Ace.Tutorial
             else if (_audio != null) _audio.Stop();
         }
 
-        private void UpdateText(float distance, bool enteringTooEarly)
+        private void UpdateText(float distance, int rule)
         {
             if (warningText == null) return;
             int dm = Mathf.CeilToInt(distance * 10f);
             if (dm == _shownDecimeters) return;
             _shownDecimeters = dm;
-            var message = enteringTooEarly ? entryWarningMessage : warningMessage;
+            var message = rule == RuleStayOutBeforePpe ? entryWarningMessage
+                        : rule == RuleStayOutAfterDoffing ? exitRequiredMessage
+                        : warningMessage;
             warningText.text = $"{message}\n<size=80%>（距離警戒線約 {dm / 10f:0.0} 公尺）</size>";
         }
 
-        /// <summary>警告面板跟著視線（含上下），學員往哪看都看得到。</summary>
+        /// <summary>警告面板位置跟著視線（含上下），學員往哪看都看得到；朝向只轉 Y 軸，面板保持直立。</summary>
         private void FollowView(bool snap)
         {
             if (warningPanel == null || head == null) return;
             Vector3 targetPos = head.position + head.forward * panelDistance;
-            Quaternion targetRot = Quaternion.LookRotation(head.forward, Vector3.up);
+            Quaternion targetRot = UiFacing.Upright(targetPos - head.position, head.up);
             if (snap)
             {
                 warningPanel.transform.SetPositionAndRotation(targetPos, targetRot);

@@ -136,6 +136,21 @@ namespace Ace.Tutorial
             holder.SetLegalPose(Capture(obj));
         }
 
+        /// <summary>目前記錄的合法位置；沒有記錄時回傳 false。</summary>
+        public static bool TryGetLegalPose(GameObject obj, out StepObjectState state)
+        {
+            var holder = obj != null ? obj.GetComponent<RuntimeObjectStateHolder>() : null;
+            state = holder != null ? holder.LastLegalState : default;
+            return holder != null && holder.HasLegalPose;
+        }
+
+        /// <summary>直接指定合法位置（上一步還原時把回復點還原成進入該步驟當下的紀錄）。</summary>
+        public static void SetLegalPose(GameObject obj, StepObjectState state)
+        {
+            if (obj == null) return;
+            GetOrAddHolder(obj).SetLegalPose(state);
+        }
+
         public static void RecoverToLegalPose(GameObject obj)
         {
             if (obj == null) return;
@@ -150,14 +165,14 @@ namespace Ace.Tutorial
 
         // ── 內部工具 ──────────────────────────────────────────
 
-        private static Behaviour[] GetOwnedInteractables(GameObject obj)
+        /// <summary>屬於這個物件（同一個剛體）的 ISDK 互動元件。箱子與其內容物各有剛體，不會互相包含。</summary>
+        public static Behaviour[] GetOwnedInteractables(GameObject obj)
         {
             var body = obj.GetComponent<Rigidbody>();
             var result = new List<Behaviour>();
             foreach (var component in obj.GetComponentsInChildren<MonoBehaviour>(true))
             {
                 if (component == null || component is not IInteractable) continue;
-                // 箱子與其內容物各有剛體，不把內容物的互動一併停用。
                 if (body != null ? component.GetComponentInParent<Rigidbody>(true) == body : component.gameObject == obj)
                     result.Add(component);
             }

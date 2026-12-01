@@ -1,0 +1,272 @@
+{
+ "P1_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "發現化療藥物溢灑，立即啟動溢灑處理流程。按「下一步」開始。"
+ },
+ "P1_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請從器材箱拿起 N九五 口罩並佩戴至臉部。"
+ },
+ "P1_2": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請在污染區外觀察溢灑範圍，確認需處理的區域。避免他人接觸；個人防護裝備(P P E) 穿戴完成前請勿進入溢灑區域。確認後按「下一步」。"
+ },
+ "P1_3": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請從器材箱拿出警告標誌，放置到指定位置，標示化療藥物汙染區域。"
+ },
+ "P1_4": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依序將四面拉起警戒線。封閉後留在警戒線外，P P E 穿戴完成才可進入。"
+ },
+ "P1_5": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "汙染區畫設已完成！請留在警戒線外，接著依序完成個人防護裝備穿戴。"
+ },
+ "P2_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請在線外依序完成 P P E 穿戴流程。按「下一步」開始穿戴。"
+ },
+ "P2_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請依影片順序，逐件拿起裝備穿戴到身上。髮帽、護目鏡、防水隔離衣、鞋套、藍色內層手套，再來是紫色外層手套。"
+ },
+ "P2_2": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "P P E 已全部穿戴完成，現在可以進入汙染區。進入後，脫除 P P E 前都不可離開警戒線。按「下一步」繼續。"
+ },
+ "P3_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "接下來準備溢灑處理。所需器材都在器材箱內，用到時再取出。按「下一步」開始。"
+ },
+ "P3_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請從器材箱拿出標有毒性廢棄物之雙層塑膠袋，放到指定位置。"
+ },
+ "P3_2_L": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "本次為液體溢灑，使用乾看護墊直接吸附，不需沾濕。確認後按「下一步」。"
+ },
+ "P3_2_P": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "本次為粉末溢灑，需先用清水沾濕看護墊，再清除粉末。確認後按「下一步」。"
+ },
+ "P3_3": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起清水瓶，倒在看護墊上，使其充分濕潤。此步驟只用於粉末溢灑。"
+ },
+ "P3_4_L": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起乾看護墊，直接吸附液體溢灑，不需先沾濕。手持看護墊覆蓋污染區，直到吸附完成。"
+ },
+ "P3_4_P": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起已沾濕的看護墊，覆蓋並清除粉末溢灑。手持看護墊擦拭污染區，直到清除完成。"
+ },
+ "P3_5_L": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的看護墊丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P3_5_P": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的看護墊丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P3_6": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "擦拭完成！即將進入清潔與去活性階段。"
+ },
+ "P4_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "進行清水清潔與化學去活性。請按「下一步」開始清潔處理。"
+ },
+ "P4_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起清水瓶，將水倒在抹布上，以不滴水為原則。"
+ },
+ "P4_2": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的清水瓶丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P4_3": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起清水抹布，由外向內擦拭。"
+ },
+ "P4_4": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的清水抹布丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P4_5": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "拿起漂白錠，全數倒入五百西西清水中。"
+ },
+ "P4_6": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的漂白錠罐丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P4_7": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "拿起加了漂白錠的清水瓶，上下搖晃均勻，即可得到濃度百分之二漂白水。"
+ },
+ "P4_8": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "請拿起百分之二漂白水，取抹布沾漂白水，以不滴水為原則。"
+ },
+ "P4_9": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的漂白水瓶丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P4_10": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "使用沾漂白水之抹布，由外向內擦拭。"
+ },
+ "P4_11": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將使用過的漂白水抹布丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P4_12": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "確保表面有漂白水覆蓋保持濕潤，等待10分鐘去活性。"
+ },
+ "P4_13": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "清潔完成！準備脫除個人防護裝備。"
+ },
+ "P5_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "所有個人裝備，皆須丟入標有毒性廢棄物之雙層塑膠袋，請依照順序進行；N九五 口罩與內層手套先保留。按「下一步」開始脫除步驟。"
+ },
+ "P5_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依影片示範脫除外層手套（紫），丟入雙層塑膠袋。完成後按「下一步」。"
+ },
+ "P5_2": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依影片示範脫除護目鏡，丟入雙層塑膠袋。完成後按「下一步」。"
+ },
+ "P6_0": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "10 分鐘已過，去活性程序完成，請繼續後續處理步驟。"
+ },
+ "P6_1": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "從第一根樁拿起警戒線，依反序把警戒線收回。收完後丟入毒性廢棄物雙層塑膠袋中。"
+ },
+ "P6_2": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將收好的警戒線丟入毒性廢棄物雙層垃圾袋中。"
+ },
+ "P6_3": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將內層毒性廢棄物袋束口綁緊，確認無滲漏。請操作袋旁的場景確認面板，按「確認」繼續。"
+ },
+ "P6_4": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依照影片示範，小心脫去內層手套，避免污染手部，完成後點擊下一步。"
+ },
+ "P6_5": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "從器材箱拿出全新的白色手套戴上，準備處理外層廢棄物袋。"
+ },
+ "P6_6": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將外層毒性廢棄物袋束口綁緊，確認雙層包裝密封。請操作袋旁的場景確認面板，按「確認」繼續。"
+ },
+ "P6_7": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "將封好的雙層廢棄物袋放進指定的化療廢棄物收集桶。"
+ },
+ "P6_8": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "脫去 N九五 口罩，將 N九五 口罩丟入毒性廢棄物垃圾桶。按「確認」繼續。"
+ },
+ "P6_9": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "脫去手套，將手套丟入毒性廢棄物垃圾桶，完成裝備去除。按「確認」繼續。"
+ },
+ "P6_10": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "以七步洗手法徹底清洗雙手至少 20 秒，完成後點擊「確認」。"
+ },
+ "P6_11": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "回到現場，將警示牌收起，放回器材箱。"
+ },
+ "P6_12": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "聯絡清潔人員，通知進行污染區域的一般清潔作業。"
+ },
+ "P5_3": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依影片示範脫除髮帽，丟入雙層塑膠袋。完成後按「下一步」。"
+ },
+ "P5_4": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依影片示範脫除防水隔離衣，丟入雙層塑膠袋。完成後按「下一步」。"
+ },
+ "P5_5": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "依影片示範脫除鞋套，丟入雙層塑膠袋。完成後按「下一步」，並立即跨出警戒線。"
+ },
+ "P5_6": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "鞋套已脫除，請跨出警戒線，撤除警戒線前不可再進入。按「下一步」繼續最終清理。"
+ },
+ "P6_13": {
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+0%",
+  "text": "向單位主管通報事件經過，並依規定填寫異常事件通報表，完成本次化療藥品溢灑處理。"
+ }
+}

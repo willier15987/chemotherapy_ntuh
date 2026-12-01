@@ -7,7 +7,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// CordonSystem 完成後觸發 Step 完成。
     /// </summary>
-    public class CordonHandler : MonoBehaviour, IStepHandler
+    public class CordonHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private CordonSystem cordonSystem;
         [Tooltip("勾選後進入撤除模式（Phase 6 使用）")]
@@ -15,10 +15,21 @@ namespace Ace.Tutorial
 
         public event Action OnComplete;
 
+        /// <summary>繩捲沒拿著就標繩捲（拉線時在桌上、撤除時在樁上），拿著就標下一根要繞過／收回的樁。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (cordonSystem == null || cordonSystem.Reel == null) return;
+            var post = cordonSystem.GuidePost;
+            if (post == null) return;
+            var reel = cordonSystem.Reel;
+            if (reel.IsHeld || GuideUtil.IsHeld(reel.gameObject)) GuideUtil.Add(targets, post);
+            else GuideUtil.Add(targets, reel);
+        }
+
         public IEnumerable<GameObject> GetTrackedObjects()
         {
-            // 撤除模式的收線器是執行期生成的，只追蹤設立用的繩捲
-            if (!isTeardown && cordonSystem != null && cordonSystem.Reel != null)
+            // 設立與撤除都用同一個繩捲（撤除時重新出現），上一步要還原它的顯示與位置
+            if (cordonSystem != null && cordonSystem.Reel != null)
                 yield return cordonSystem.Reel.gameObject;
         }
 

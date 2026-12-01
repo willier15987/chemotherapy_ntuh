@@ -69,6 +69,9 @@ namespace Ace.Tutorial
         private void Start()
         {
             CaptureInitialSnapshots();
+            // 非本步驟的物品拿不起來（2026-11-26，見 StepItemGate）
+            foreach (var phase in phases)
+                if (phase != null) StepItemGate.Install(phase.GetHandlerItems());
             Scenario = defaultScenario;
             OpenStartPanel(StepEnterMode.Normal);
         }
@@ -210,6 +213,14 @@ namespace Ace.Tutorial
                 return _currentPhaseIndex != p ? _currentPhaseIndex > p : CurrentPhase.CurrentIndex > s;
             }
             return false;
+        }
+
+        /// <summary>物品現在拿不拿得起來（StepItemGate）：練習進行中且目前步驟會用到它。</summary>
+        public bool IsUsableNow(GameObject item)
+        {
+            if (IsAwaitingStart || IsCompleted) return false;
+            var step = CurrentPhase != null ? CurrentPhase.CurrentStep : null;
+            return step != null && step.UsesItem(item);
         }
 
         /// <summary>屬於另一種溢灑類型的物件：StepController 的 showObjects / blinkObjects 不會把它打開。</summary>

@@ -13,6 +13,9 @@ namespace Ace.Tutorial
         [SerializeField] private StepController[] steps;
 
         public int CurrentIndex { get; private set; } = -1;
+        /// <summary>目前進行中的步驟（步驟引導 StepGuide 用）</summary>
+        public StepController CurrentStep =>
+            steps != null && CurrentIndex >= 0 && CurrentIndex < steps.Length ? steps[CurrentIndex] : null;
         public event Action PhaseCompleted;
 
         // ── 對外 API（由 TutorialManager 呼叫）───────────────
@@ -77,6 +80,14 @@ namespace Ace.Tutorial
             foreach (var step in steps)
                 if (step != null)
                     foreach (var obj in step.GetTrackedObjects())
+                        yield return obj;
+        }
+
+        public IEnumerable<GameObject> GetHandlerItems()
+        {
+            foreach (var step in steps)
+                if (step != null)
+                    foreach (var obj in step.GetHandlerItems())
                         yield return obj;
         }
 

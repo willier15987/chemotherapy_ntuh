@@ -31,6 +31,9 @@ namespace Ace.Tutorial
         [SerializeField] private float snapDistance = 0.15f;
         [Tooltip("吸附後往下貼合下方表面的最大距離（公尺）。0 = 不貼合，停在吸附點。避免吸附點略高於桌面時物件浮在空中")]
         [SerializeField] private float settleDistance = 0.15f;
+        [Tooltip("選填：放開時在這個器材箱內就算放回，不吸附、不鎖定，讓它自然落在箱裡的物品堆上" +
+                 "（2026-11-27 箱內物品改成自然堆放，沒有固定格位）。指定時不使用吸附距離")]
+        [SerializeField] private StorageBox storageArea;
 
         [Header("視覺回饋")]
         [Tooltip("等待中的顯示物件（如發光框線），Placed 時自動隱藏")]
@@ -48,6 +51,8 @@ namespace Ace.Tutorial
         /// <summary>此位置是否已完成放置</summary>
         public bool IsPlaced { get; private set; }
         public List<GameObject> ExpectedItem => expectedItem;
+        /// <summary>已吸附在此放置區的物件；尚未放置為 null。</summary>
+        public GameObject PlacedItem => IsPlaced ? currentZoneItme : null;
         public Transform PlacementAnchor => placementAnchor != null ? placementAnchor : transform;
 
         [SerializeField]
@@ -88,6 +93,16 @@ namespace Ace.Tutorial
             {
                 if (expectedItem[i] == null) continue;
                 if (IsSpecificItemHeld(expectedItem[i])) continue;
+
+                if (storageArea != null)
+                {
+                    if (storageArea.Contains(expectedItem[i].transform.position))
+                    {
+                        MarkPlaced(expectedItem[i]);
+                        return;
+                    }
+                    continue;
+                }
 
                 float dist = Vector3.Distance(expectedItem[i].transform.position, PlacementAnchor.position);
                 if (dist <= snapDistance)
@@ -147,6 +162,17 @@ namespace Ace.Tutorial
             RefreshVisuals();
             onItemPlaced?.Invoke();
             ItemPlaced?.Invoke(this, _targetObj);
+        }
+
+        /// <summary>放進器材箱：只記錄已放回，位置與物理交給箱內堆疊。</summary>
+        private void MarkPlaced(GameObject item)
+        {
+            currentZoneItme = item;
+            CacheItemReferences();
+            IsPlaced = true;
+            RefreshVisuals();
+            onItemPlaced?.Invoke();
+            ItemPlaced?.Invoke(this, item);
         }
 
         private readonly RaycastHit[] _settleHits = new RaycastHit[8];

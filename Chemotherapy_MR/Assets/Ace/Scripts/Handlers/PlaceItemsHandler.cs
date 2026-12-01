@@ -7,7 +7,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// 所有指定的 PlacementZone 都完成放置後，完成此步驟。
     /// </summary>
-    public class PlaceItemsHandler : MonoBehaviour, IStepHandler
+    public class PlaceItemsHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private PlacementZone[] zones;
 
@@ -15,6 +15,42 @@ namespace Ace.Tutorial
 
         private int _placedCount;
         private bool _isActive;
+        private readonly List<GameObject> _pendingItems = new();
+
+        /// <summary>手上拿著要放的物品 → 標它可以放的位置；沒拿 → 標還沒放好的物品。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (!_isActive) return;
+            bool holding = false;
+            foreach (var zone in zones)
+            {
+                if (zone == null || zone.IsPlaced) continue;
+                foreach (var item in zone.ExpectedItem)
+                    if (item != null && GuideUtil.IsHeld(item))
+                    {
+                        GuideUtil.Add(targets, zone);
+                        holding = true;
+                        break;
+                    }
+            }
+            if (holding) return;
+
+            _pendingItems.Clear();
+            foreach (var zone in zones)
+            {
+                if (zone == null || zone.IsPlaced) continue;
+                foreach (var item in zone.ExpectedItem)
+                    if (item != null && !_pendingItems.Contains(item) && !IsPlacedHere(item)) _pendingItems.Add(item);
+            }
+            foreach (var item in _pendingItems) GuideUtil.Add(targets, item);
+        }
+
+        private bool IsPlacedHere(GameObject item)
+        {
+            foreach (var zone in zones)
+                if (zone != null && zone.PlacedItem == item) return true;
+            return false;
+        }
 
         private void Update()
         {

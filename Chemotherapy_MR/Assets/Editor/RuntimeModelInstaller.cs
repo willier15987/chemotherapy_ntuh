@@ -12,6 +12,8 @@ public static class RuntimeModelInstaller
 {
     private const string Models = "Assets/Ace/Models/Optimized/";
     private const string Materials = "Assets/Ace/Mat/RuntimeModels/";
+    /// <summary>摺疊抹布各層之間的錯開距離（公尺）</summary>
+    private const float ClothLayerSpacing = 0.001f;
     private static TMP_FontAsset Font => UnityEngine.Object.FindAnyObjectByType<InstructionPanel>()
         .GetComponentsInChildren<TMP_Text>(true).First().font;
 
@@ -156,15 +158,46 @@ public static class RuntimeModelInstaller
         var dry = ClothMaterial("ClothDry", baseMaterial, Color.white);
         var wet = ClothMaterial("ClothWet", baseMaterial, new Color(0.60f, 0.76f, 0.90f, 1f));
         var bleach = ClothMaterial("ClothBleach", baseMaterial, new Color(0.88f, 0.92f, 0.55f, 1f));
+        // 2026-11-12 使用者要求抹布拿在手上「摺著但變軟」：中間 4 cm 不動、往外到邊角下垂約 2.2 cm，
+        // 手移動、翻轉時邊角甩動，放下恢復平整（HeldClothDroop）。原本用 Unity Cloth，但摺疊布是 5 片
+        // 互不相連的布層疊成的，逐頂點模擬會各層各自擺動、看起來像碎掉，所以改成整塊平滑彎曲。
+        // 外觀物件名稱不變（倒水步驟以它為目標換材質）；碰撞、抓取、擦拭判定仍在根物件。
         foreach (var name in new[] { "cloth", "cloth2" })
         {
             var root = Find(name);
-            var visual = root.GetComponentsInChildren<MeshFilter>(true)
-                .First(m => m.gameObject != root && m.GetComponent<TMP_Text>() == null);
-            visual.sharedMesh = mesh;
+            var visual = root.GetComponentsInChildren<Renderer>(true)
+                .First(r => r.gameObject != root && r.GetComponent<TMP_Text>() == null).gameObject;
+            // 換掉 Renderer 元件前先記下場景裡指向它的條件（擦拭前「已沾濕」），換完改指向新的
+            var oldRenderer = visual.GetComponent<Renderer>();
+            var wetConditions = Resources.FindObjectsOfTypeAll<ItemWetCondition>()
+                .Where(c => c.gameObject.scene.IsValid() &&
+                            new SerializedObject(c).FindProperty("targetRenderer").objectReferenceValue == oldRenderer)
+                .ToArray();
             visual.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-            visual.transform.localScale = Vector3.one;
-            visual.GetComponent<Renderer>().sharedMaterial = dry;
+            // 根物件是非等比縮放的方塊（17×1.7×17 cm）；外觀抵銷成世界縮放 1、網格改用公尺，下垂距離才是真實公尺
+            var scale = root.transform.lossyScale;
+            visual.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+            // 5 片層疊的布依高度錯開 1 mm：底面重疊處不再搶深度（邊緣黑線、閃爍）
+            var droopMesh = ClothSetup.MeshAsset(mesh, Matrix4x4.Scale(scale), Models + "FoldedClothSim.asset", "FoldedClothSim",
+                m => ClothSetup.SpreadIslands(m, ClothLayerSpacing));
+
+            var oldHeld = root.GetComponent<HeldClothVisual>();
+            if (oldHeld != null) UnityEngine.Object.DestroyImmediate(oldHeld);
+            var oldCloth = visual.GetComponent<Cloth>();
+            if (oldCloth != null) UnityEngine.Object.DestroyImmediate(oldCloth);
+            var skinned = visual.GetComponent<SkinnedMeshRenderer>();
+            if (skinned != null) UnityEngine.Object.DestroyImmediate(skinned);
+            var visualFilter = visual.GetComponent<MeshFilter>();
+            if (visualFilter == null) visualFilter = visual.AddComponent<MeshFilter>();
+            visualFilter.sharedMesh = droopMesh;
+            var renderer = visual.GetComponent<MeshRenderer>();
+            if (renderer == null) renderer = visual.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = dry;
+            foreach (var condition in wetConditions) Reference(condition, "targetRenderer", renderer);
+
+            var droop = root.GetComponent<HeldClothDroop>();
+            if (droop == null) droop = root.AddComponent<HeldClothDroop>();
+            Reference(droop, "target", visualFilter);
         }
         foreach (var handler in Resources.FindObjectsOfTypeAll<PourOnTargetHandler>())
         {
@@ -238,22 +271,11 @@ public static class RuntimeModelInstaller
         var old = box.GetComponent<Renderer>();
         Fit(Asset("SpillKit"), box.transform, "RuntimeVisual", old.bounds, Quaternion.identity);
         old.enabled = false;
+        // 漂白錠罐：2026-11-18 起用使用者提供的模型（院內標籤，已印「漂白錠」不再另加文字）與錠片掉落特效
         var bottle = Find("bleach");
-        RemoveChild(bottle, "RuntimeVisual");
-        var renderer = bottle.GetComponent<Renderer>();
-        var kit = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Ace/Models/Medical_Kit.fbx");
-        var source = kit.GetComponentsInChildren<Transform>(true).First(t => t.name == "PillFlask").gameObject;
-        var b = renderer.bounds;
-        var visual = Fit(source, bottle.transform, "RuntimeVisual", b, Quaternion.identity);
-        renderer.enabled = false;
+        bottle.GetComponent<Renderer>().enabled = false;
         bottle.transform.Find("top").GetComponent<Renderer>().enabled = false;
-        var labelRoot = new GameObject("BottleLabel");
-        labelRoot.transform.SetParent(visual.transform, false);
-        labelRoot.transform.position = b.center;
-        labelRoot.transform.rotation = Quaternion.identity;
-        var s = labelRoot.transform.lossyScale;
-        labelRoot.transform.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z);
-        Label(labelRoot.transform, "BleachLabel", "漂白錠", new Vector3(0f, 0f, -0.037f), Quaternion.identity, new Vector2(0.065f, 0.035f));
+        BleachBottleInstaller.Install(bottle);
         SupplyBoxLayout.Configure(box);
     }
 
@@ -385,7 +407,7 @@ public static class RuntimeModelInstaller
         bounds.SetMinMax(bounds.min, new Vector3(bounds.max.x, bounds.min.y + 0.017f, bounds.max.z));
         var box = pad.GetComponent<BoxCollider>();
         FitCollider(box, bounds);
-        SupplyBoxLayout.PlaceItem(Find("Container"), "pad");
+        SupplyBoxLayout.Repack();
         bounds = BoundsOf(visual);
         label.position = new Vector3(bounds.center.x, bounds.max.y + 0.001f, bounds.center.z);
 
@@ -451,9 +473,7 @@ public static class RuntimeModelInstaller
             EditorUtility.SetDirty(liquid);
         }
 
-        var flask = LitMaterial("BleachFlask", new Color(0.95f, 0.95f, 0.93f, 1f), 0.35f, false);
-        foreach (var r in Find("bleach").transform.Find("RuntimeVisual").GetComponentsInChildren<MeshRenderer>(true))
-            if (r.GetComponent<TMP_Text>() == null) r.sharedMaterial = flask;
+        // 漂白錠罐材質來自模型本身（BleachTabletBottle.glb：白色塑膠＋院內標籤），不再套 BleachFlask（2026-11-18）
 
         // 漂白水抹布：濕布該有的深色＋光澤，色相偏暖的橄欖綠，和清水濕布的偏藍深綠區分。
         // 2026-11-06 曾改亮黃色，使用者認為濕抹布不會是那個顏色（2026-11-09）
@@ -476,6 +496,54 @@ public static class RuntimeModelInstaller
         mat.enableInstancing = true;
         EditorUtility.SetDirty(mat);
         return mat;
+    }
+
+    // 2026-11-11 使用者提供警戒帶捲模型 CautionTapeRoll.glb（直立，高 15.3 cm），取代借用的醫療膠帶 TapeMedical。
+    // 依原尺寸使用。根物件原本是非等比縮放的方塊（碰撞用），改回等比 1 再貼合 BoxCollider；
+    // 根物件位置＝碰撞中心（警戒帶的線接在這裡），重新丟進器材箱（SupplyBoxLayout，2026-11-26 起桌子拿掉）。
+    // CordonSystem 在 Awake 讀根物件位置當原位，reel_placeZone 與掉落回復點 ReelRecoveryPoint 由 SupplyBoxLayout 對齊。可重複執行。
+    private static void InstallReel()
+    {
+        var reel = Find("reel");
+        var root = reel.transform;
+        RemoveChild(reel, "TapeMedical");
+        RemoveChild(reel, "RuntimeVisual");
+        root.localScale = Vector3.one;
+
+        var visual = new GameObject("RuntimeVisual").transform;
+        visual.SetParent(root, false);
+        var model = UnityEngine.Object.Instantiate(Asset("CautionTapeRoll"), visual, false);
+        model.name = "Model";
+        foreach (var c in model.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
+        visual.position += root.position - BoundsOf(visual.gameObject).center;
+        FitCollider(reel.GetComponent<BoxCollider>(), BoundsOf(visual.gameObject));
+
+        // 2026-11-12 曾在撤除時把繩捲換成「警戒帶末端」外觀；2026-11-18 使用者更正收線一開始就拿繩捲，移除舊物件
+        RemoveChild(reel, "TapeEndVisual");
+        SupplyBoxLayout.Repack();
+    }
+
+    [MenuItem("Tools/Ace/Install Soft Wiping Cloths")]
+    public static void InstallClothsOnly()
+    {
+        if (Application.isPlaying) throw new InvalidOperationException("Exit Play Mode before installing models.");
+        InstallCloths();
+        // InstallCloths 會把 ClothBleach 算回基本色，使用者選定的深橄欖綠在這裡套用（與完整安裝順序相同）
+        InstallBottleMaterials();
+        EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        AssetDatabase.SaveAssets();
+        Debug.Log("[RuntimeModelInstaller] Wiping cloths now droop softly while held.");
+    }
+
+    [MenuItem("Tools/Ace/Install Caution Tape Roll")]
+    public static void InstallReelOnly()
+    {
+        if (Application.isPlaying) throw new InvalidOperationException("Exit Play Mode before installing models.");
+        ConfigureImports();
+        InstallReel();
+        EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        AssetDatabase.SaveAssets();
+        Debug.Log("[RuntimeModelInstaller] Caution tape roll installed.");
     }
 
     [MenuItem("Tools/Ace/Fix Bottle And Cloth Materials")]
@@ -514,6 +582,7 @@ public static class RuntimeModelInstaller
         InstallPad();
         InstallBottleMaterials();
         ConfigureImports();
+        InstallReel();
         EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Debug.Log("[RuntimeModelInstaller] Reviewed models installed; scene ready for verification.");

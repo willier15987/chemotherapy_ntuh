@@ -7,11 +7,18 @@ namespace Ace.Tutorial
     /// <summary>
     /// WearableItem.OnWorn 觸發後完成此步驟。
     /// </summary>
-    public class WearItemHandler : MonoBehaviour, IStepHandler
+    public class WearItemHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private WearableItem wearableItem;
 
         public event Action OnComplete;
+
+        /// <summary>還沒拿起就標這件；拿在手上時要戴到身上，不另外標示。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (wearableItem != null && !wearableItem.IsWorn && !GuideUtil.IsHeld(wearableItem.gameObject))
+                GuideUtil.Add(targets, wearableItem);
+        }
 
         public IEnumerable<GameObject> GetTrackedObjects()
         {

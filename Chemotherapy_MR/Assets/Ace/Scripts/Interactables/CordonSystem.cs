@@ -14,12 +14,15 @@ namespace Ace.Tutorial
     ///   1. 學員抓起繩捲（CordonReel.IsHeld = true），線尾跟著繩捲走
     ///   2. 繩捲靠近目前目標樁（距離 ≤ triggerRadius）→ 該樁固定進線段，下一根樁發光
     ///   3. 依序繞過所有樁；closeLoopAtStart 時最後要回到第一根樁才算封閉
-    ///   4. 觸發 onCordonComplete
+    ///   4. 繩捲從手上消失（收回桌上原位並隱藏），觸發 onCordonComplete
     ///   放手或手部追蹤中斷時保留已繞過的樁，重新抓起即可接著拉
     ///
     /// 撤除流程：
-    ///   收線器出現在第一根樁（封閉點），握著繩尾依反序收回各樁，第一根樁最後收；
-    ///   全部收完觸發 onTeardownComplete
+    ///   繩捲出現在第一根樁（封閉點）上，學員拿起它依反序收回各樁，第一根樁最後收；
+    ///   四根都收完觸發 onTeardownComplete，下一步放回桌上原位（PlaceItemsHandler）。收到一半放手，繩捲回到最後收回的那根樁上
+    ///   2026-11-11 使用者要求：拉完線手上的繩捲要消失；收完線不再用球代表警戒帶，改成原本的繩捲並放回原處
+    ///   2026-11-12 使用者更正：撤除要從樁那邊開始收（不是拿桌上的繩捲）
+    ///   2026-11-18 使用者更正：收線一開始拿的就是繩捲，不換成警戒帶末端
     ///
     /// LineRenderer positions 範例（4 根樁、closeLoopAtStart）：
     ///   拿起：[reel]
@@ -43,10 +46,11 @@ namespace Ace.Tutorial
         [SerializeField] private bool closeLoopAtStart = true;
 
         [Header("撤除模式")]
-        [Tooltip("撤除步驟時在第一根樁（封閉點）位置生成的可抓取收線器 Prefab")]
-        [SerializeField] private GameObject teardownReelPrefab;
-        [Tooltip("預先放置在場景中的警告帶球（初始 Inactive），撤除完成後移動至收線器位置並啟用）")]
-        [SerializeField] private GameObject tapeBall;
+        [Tooltip("撤除與歸還繩捲時，繩捲掉到地上的回復點（桌上、歸還位置旁）。" +
+                 "不能就是歸還位置，否則落地回復後會被放置區自動判定放回")]
+        [SerializeField] private Transform reelRecoveryPoint;
+        [Tooltip("撤除時繩捲立在樁上：繩捲中心相對樁中心的高度（公尺）。樁頂離樁中心 2.5 cm＋繩捲半高 7.65 cm＋間隙")]
+        [SerializeField] private float reelHeightOnPost = 0.104f;
 
         [Header("事件")]
         /// <summary>所有樁觸碰完成、警戒線封閉後觸發</summary>
@@ -69,10 +73,15 @@ namespace Ace.Tutorial
         private bool isTeardownMode;
         private int teardownIndex = -1;
         private CordonReel teardownReel;
-        private GameObject teardownReelInstance;
         private readonly List<Vector3> completedLine = new();
-        private Transform tapeBallParent;
         private bool isTornDown;
+        private bool teardownReelWasHeld;
+        // 收完時繩捲還在手上：ISDK 放手會把剛體還原成拿起前的 kinematic（收線時繩捲是固定在樁上的），放手後要恢復重力
+        private bool restorePhysicsOnRelease;
+
+        // 繩捲在場景中的原位（桌上），拉完線收回、撤除時重新出現都用這個位置
+        private Vector3 reelHomePosition;
+        private Quaternion reelHomeRotation;
 
         /// <summary>設立警戒線用的繩捲，供 CordonHandler 加入快照追蹤。</summary>
         public CordonReel Reel => reel;
@@ -87,6 +96,17 @@ namespace Ace.Tutorial
         public bool IsEnclosing => isComplete && !isTornDown;
         public Vector3 PostPosition(int index) => posts[index].transform.position;
 
+        /// <summary>現在要繞過／收回的樁（步驟引導用）；沒有進行中的拉線或撤除時為 null。</summary>
+        public Transform GuidePost
+        {
+            get
+            {
+                if (!isThisStep) return null;
+                if (isTeardownMode) return teardownIndex >= 0 ? posts[teardownIndex].transform : null;
+                return !isComplete && nextTarget < TargetCount ? TargetAt(nextTarget).transform : null;
+            }
+        }
+
         private int TargetCount => posts.Length + (closeLoopAtStart ? 1 : 0);
         private CordonPost TargetAt(int i) => posts[i % posts.Length];
 
@@ -94,8 +114,11 @@ namespace Ace.Tutorial
 
         private void Awake()
         {
-            if (tapeBall != null)
-                tapeBallParent = tapeBall.transform.parent;
+            if (reel != null)
+            {
+                reelHomePosition = reel.transform.position;
+                reelHomeRotation = reel.transform.rotation;
+            }
         }
 
         /// <summary>重置為尚未拉線的狀態並隱藏所有樁（進入拉線步驟、上一步、重來時呼叫）。</summary>
@@ -180,6 +203,7 @@ namespace Ace.Tutorial
                 isThisStep = false;
                 isCoolingDown = false;
                 RenderLine(null);
+                StowReel();
                 ProgressChanged?.Invoke();
                 onCordonComplete?.Invoke();
                 yield break;
@@ -217,36 +241,91 @@ namespace Ace.Tutorial
             isTornDown = false;
             isCoolingDown = false;
             wasHeld = false;
+            restorePhysicsOnRelease = false;
+            teardownReelWasHeld = false;
 
             foreach (var post in posts)
                 post.SetState(CordonPostState.Inactive);
             ProgressChanged?.Invoke();
         }
 
+        /// <summary>繩捲立在樁上（kinematic，不受重力、不會被地板回復搬走），朝向警戒區中央。</summary>
+        private void PlaceReelOnPost(int postIndex)
+        {
+            Vector3 post = posts[postIndex].transform.position;
+            Vector3 center = Vector3.zero;
+            foreach (var p in posts) center += p.transform.position;
+            center /= posts.Length;
+            Vector3 inward = Vector3.ProjectOnPlane(center - post, Vector3.up);
+            var body = reel.GetComponent<Rigidbody>();
+            if (body != null) body.isKinematic = true;
+            MoveReel(post + Vector3.up * reelHeightOnPost,
+                     inward.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(inward, Vector3.up) : Quaternion.identity);
+        }
+
+        private void LateUpdate()
+        {
+            if (!restorePhysicsOnRelease || reel == null || reel.IsHeld) return;
+            restorePhysicsOnRelease = false;
+            var holder = reel.GetComponent<RuntimeObjectStateHolder>();
+            var body = reel.GetComponent<Rigidbody>();
+            // 放進歸還位置時放置區會鎖定並設 kinematic，不能蓋掉
+            if (body != null && (holder == null || !holder.InteractionLocked))
+                body.isKinematic = false;
+        }
+
         // ── 撤除 API ──────────────────────────────────────────
+
+        /// <summary>拉線封閉後繩捲從手上消失：放開、移回桌上原位並隱藏，撤除時再拿出來。</summary>
+        private void StowReel()
+        {
+            var go = reel.gameObject;
+            // 先放開並固定（取消手持），再移位與隱藏；停用互動元件不一定會送出放開事件，手動清掉手持狀態
+            RuntimeObjectState.LockInteraction(go);
+            reel.SetHeld(false);
+            wasHeld = false;
+            MoveReel(reelHomePosition, reelHomeRotation);
+            go.SetActive(false);
+        }
+
+        private void MoveReel(Vector3 position, Quaternion rotation)
+        {
+            reel.transform.SetPositionAndRotation(position, rotation);
+            var body = reel.GetComponent<Rigidbody>();
+            if (body == null) return;
+            body.position = position;
+            body.rotation = rotation;
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+        }
 
         /// <summary>
         /// 啟動撤除模式。
-        /// 在第一根樁（封閉點）生成收線器，學員握著繩尾依反序收回各樁，第一根樁最後收。
+        /// 繩捲立在第一根樁（封閉點）上，學員拿起它依反序收回各樁，第一根樁最後收。
         /// </summary>
         public void StartTeardown()
         {
             completedLine.Clear();
             completedLine.AddRange(fixedPoints);
 
-            teardownReelInstance = Instantiate(teardownReelPrefab, posts[0].transform.position, Quaternion.identity);
-            teardownReel = teardownReelInstance.GetComponent<CordonReel>();
-            // 回復點沿用桌上繩捲的合法位置，避免收線器落地後無法撿取。
-            var home = reel.GetComponent<RuntimeObjectStateHolder>();
-            if (home != null && home.HasLegalPose)
+            var go = reel.gameObject;
+            go.SetActive(true);
+            reel.SetHeld(false);
+            // 掉落回復點設在桌上歸還位置旁（收完後拿著繩捲掉到地上，回到這裡）：
+            // 避免落地後撿不到，也避免回復到歸還位置被自動判定放回
+            if (reelRecoveryPoint != null)
             {
-                Vector3 spawnPosition = teardownReelInstance.transform.position;
-                var state = home.LastLegalState;
-                teardownReelInstance.transform.position = state.parent != null
-                    ? state.parent.TransformPoint(state.localPosition) : state.localPosition;
-                RuntimeObjectState.MarkLegalPose(teardownReelInstance);
-                teardownReelInstance.transform.position = spawnPosition;
+                MoveReel(reelRecoveryPoint.position, reelRecoveryPoint.rotation);
+                RuntimeObjectState.MarkLegalPose(go);
             }
+            RuntimeObjectState.UnlockInteraction(go);
+            restorePhysicsOnRelease = false;
+            teardownReelWasHeld = false;
+            PlaceReelOnPost(0);
+            teardownReel = reel;
 
             teardownIndex = posts.Length - 1;
             posts[teardownIndex].SetState(CordonPostState.NextTarget);
@@ -267,20 +346,10 @@ namespace Ace.Tutorial
             teardownIndex = -1;
             isCoolingDown = false;
             isThisStep = false;
-
-            if (teardownReelInstance != null)
-            {
-                // 撤除完成後警告帶球掛在收線器底下，銷毀前先移回原父物件，避免一起被銷毀
-                if (tapeBall != null && tapeBall.transform.IsChildOf(teardownReelInstance.transform))
-                    tapeBall.transform.SetParent(tapeBallParent, true);
-
-                Destroy(teardownReelInstance);
-                teardownReelInstance = null;
-                teardownReel = null;
-            }
-
-            if (tapeBall != null)
-                tapeBall.SetActive(false);
+            // 繩捲的位置與顯示由步驟快照（上一步）或初始快照（重來）還原，這裡只結束撤除模式
+            teardownReel = null;
+            teardownReelWasHeld = false;
+            restorePhysicsOnRelease = false;
 
             // completedLine 為空代表尚未進行過撤除（例如場景啟動時），不動警戒線與樁
             if (completedLine.Count == 0) return;
@@ -303,16 +372,22 @@ namespace Ace.Tutorial
         {
             if (teardownReel == null) return;
 
+            bool held = teardownReel.IsHeld;
+            // 收到一半放手：繩捲回到最後收回的那根樁上（還沒收任何一根就是第一根樁）
+            if (!held && teardownReelWasHeld)
+                PlaceReelOnPost(teardownIndex + 1 < posts.Length ? teardownIndex + 1 : 0);
+            teardownReelWasHeld = held;
+
             RenderTeardown();
 
-            if (!teardownReel.IsHeld || isCoolingDown || teardownIndex < 0) return;
+            if (!held || isCoolingDown || teardownIndex < 0) return;
 
             float dist = Vector3.Distance(teardownReel.transform.position, posts[teardownIndex].transform.position);
             if (dist <= triggerRadius)
                 StartCoroutine(CollectPost());
         }
 
-        /// <summary>尚未收回的樁（P1 起依序）+ 收線器。</summary>
+        /// <summary>尚未收回的樁（P1 起依序）+ 繩捲。</summary>
         private void RenderTeardown()
         {
             int count = teardownIndex + 1 + (teardownReel != null ? 1 : 0);
@@ -351,22 +426,10 @@ namespace Ace.Tutorial
             isCoolingDown = false;
             lineRenderer.positionCount = 0;
             fixedPoints.Clear();
-
-            if (teardownReelInstance != null)
-            {
-                // 隱藏繩捲外觀，手部仍持有同一個 GameObject
-                var mr = teardownReelInstance.GetComponent<MeshRenderer>();
-                if (mr != null) mr.enabled = false;
-
-                if (tapeBall != null)
-                {
-                    tapeBall.transform.SetParent(teardownReelInstance.transform, false);
-                    tapeBall.transform.localPosition = Vector3.zero;
-                    tapeBall.transform.localRotation = Quaternion.identity;
-                    tapeBall.transform.localScale = new Vector3(1, 2, 1);
-                    tapeBall.SetActive(true);
-                }
-            }
+            // 四根都收完：繩捲仍在手上，下一步丟入雙層袋（2026-11-20 改回 SOP；原本是放回桌上原位）。放手時恢復物理才會落進袋裡
+            teardownReel = null;
+            teardownReelWasHeld = false;
+            restorePhysicsOnRelease = true;
 
             onTeardownComplete?.Invoke();
         }

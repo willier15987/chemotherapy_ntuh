@@ -9,7 +9,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// 橋接 VideoPlayer 與影片播放器 UI（進度條、音量、播放/暫停）。
     /// 掛在 ContentUIExample-VideoPlayer/CanvasRoot/Controls 上。
-    /// Phase2_PPEDonning 仍負責切換 clip 並呼叫 Play()，本腳本只負責 UI 同步。
+    /// 步驟的 VideoAnimStep 負責切換影片與片段；進度條、時間、播放鍵都只對目前片段（VideoSegmentPlayer）。
     /// </summary>
     public class VideoPlayerUIController : MonoBehaviour
     {
@@ -32,6 +32,10 @@ namespace Ace.Tutorial
         private bool _isSeeking;
         private bool _suppressToggleCallback;
         private RenderTexture _rt;
+        private VideoSegmentPlayer _segment;
+
+        private VideoSegmentPlayer Segment =>
+            _segment != null ? _segment : _segment = videoPlayer != null ? VideoSegmentPlayer.For(videoPlayer) : null;
 
         private void Start()
         {
@@ -80,9 +84,8 @@ namespace Ace.Tutorial
             if (videoPlayer == null || !videoPlayer.isPrepared) return;
 
             // 同步進度條（拖曳中或暫停時不更新）
-            if (!_isSeeking && videoPlayer.isPlaying && videoPlayer.length > 0)
-                progressSlider?.SetValueWithoutNotify((float)(videoPlayer.time / videoPlayer.length));
-                
+            if (!_isSeeking && videoPlayer.isPlaying && Segment.Length > 0)
+                progressSlider?.SetValueWithoutNotify((float)(Segment.Elapsed / Segment.Length));
 
             // 同步播放/暫停按鈕狀態（Phase2 外部呼叫 Play/Pause 時也能跟上）
             SyncPlayPauseToggle(videoPlayer.isPlaying);
@@ -104,35 +107,25 @@ namespace Ace.Tutorial
 
         private void UpdateTimeLabels()
         {
-            if (videoPlayer.length <= 0) return;
-            float elapsed = (float)videoPlayer.time;
-            float remaining = Mathf.Max(0f, (float)(videoPlayer.length - videoPlayer.time));
+            if (Segment.Length <= 0) return;
+            float elapsed = (float)Segment.Elapsed;
+            float remaining = Mathf.Max(0f, (float)(Segment.Length - Segment.Elapsed));
             timeLabel?.SetText(FormatTime(elapsed));
             durationLabel?.SetText(FormatTime(remaining));
         }
 
         public void OnPlayPauseToggled()
         {
-            if (videoPlayer.isPlaying)
-            {
-                playPauseImg.sprite = playPauseSprites[1];
-                videoPlayer.Pause();
-            }
-            else
-            {
-                playPauseImg.sprite = playPauseSprites[0];
-                videoPlayer.Play();
-            }
+            bool willPlay = !videoPlayer.isPlaying;
+            playPauseImg.sprite = playPauseSprites[willPlay ? 0 : 1];
+            Segment.TogglePlay();
         }
 
         public void ResetPlayer()
         {
             _isSeeking = false;
             if (videoPlayer != null)
-            {
-                videoPlayer.Stop();
-                videoPlayer.time = 0;
-            }
+                Segment.Stop();
 
             progressSlider?.SetValueWithoutNotify(0f);
             SyncPlayPauseToggle(false);
@@ -147,8 +140,8 @@ namespace Ace.Tutorial
 
         private void OnSeekEnd()
         {
-            if (videoPlayer != null && videoPlayer.length > 0 && progressSlider != null)
-                videoPlayer.time = progressSlider.value * videoPlayer.length;
+            if (videoPlayer != null && progressSlider != null)
+                Segment.SeekNormalized(progressSlider.value);
             _isSeeking = false;
         }
 

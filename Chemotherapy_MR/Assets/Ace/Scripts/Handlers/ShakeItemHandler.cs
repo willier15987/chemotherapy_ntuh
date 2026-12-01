@@ -10,7 +10,7 @@ namespace Ace.Tutorial
     /// 以速度方向反轉計次：移動或手腕轉動超過門檻、方向和上一下相反才算一下。
     /// 移動與轉動各自計數取較大者，同一下兩種都偵測到也只算一次；停手超過 resetAfter 秒重新計算。
     /// </summary>
-    public class ShakeItemHandler : MonoBehaviour, IStepHandler
+    public class ShakeItemHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private GameObject item;
         [Tooltip("需要的擺動次數（甩過去、甩回來各算一下）")]
@@ -53,6 +53,12 @@ namespace Ace.Tutorial
         public IEnumerable<GameObject> GetTrackedObjects()
         {
             if (item != null) yield return item;
+        }
+
+        /// <summary>還沒拿起就標要搖的瓶子；拿在手上時搖就好，不另外標示。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (_listening && !GuideUtil.IsHeld(item)) GuideUtil.Add(targets, item);
         }
 
         public void ResetState(StepEnterMode mode)

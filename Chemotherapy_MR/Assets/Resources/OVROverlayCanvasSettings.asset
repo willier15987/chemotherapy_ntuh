@@ -16,4 +16,4 @@ MonoBehaviour:
   _opaqueImposterShader: {fileID: 4800000, guid: d8e39106449b12147968b744f7b25296, type: 3}
   MaxSimultaneousCanvases: 4
   CanvasRenderLayer: 31
-  HiddenCanvasLayer: -1
+  HiddenCanvasLayer: 6

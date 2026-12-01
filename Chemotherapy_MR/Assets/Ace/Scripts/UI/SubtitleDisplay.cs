@@ -58,8 +58,8 @@ namespace Ace.Tutorial
                     + cameraTransform.up * verticalOffset;
 
                 transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * 6f);
-                transform.LookAt(cameraTransform);
-                transform.Rotate(0f, 180f, 0f);
+                // 只轉 Y 軸：字幕保持直立（原本 LookAt 後轉 180°＝正面背對相機方向）
+                transform.rotation = UiFacing.Upright(transform.position - cameraTransform.position, cameraTransform.up);
             }
 
             // Fade：每幀朝 targetAlpha 平滑插值

@@ -8,7 +8,7 @@ namespace Ace.Tutorial
     /// <summary>
     /// 放手後，物件中心進入指定收集區，或根座標靠近袋口時完成丟棄。
     /// </summary>
-    public class DisposeItemHandler : MonoBehaviour, IStepHandler
+    public class DisposeItemHandler : MonoBehaviour, IStepHandler, IStepGuide
     {
         [SerializeField] private GameObject item;
         [Tooltip("袋口的定位點；指定 disposalArea 時改用收集區，不使用此單點距離")]
@@ -29,6 +29,14 @@ namespace Ace.Tutorial
         public IEnumerable<GameObject> GetTrackedObjects()
         {
             if (item != null) yield return item;
+        }
+
+        /// <summary>物品沒拿著就標物品，拿著就標袋口（或整袋丟棄時的收集區）。</summary>
+        public void CollectGuideTargets(List<GuideTarget> targets)
+        {
+            if (!_listening) return;
+            Component bin = disposalArea != null ? disposalArea : wasteBagTarget;
+            GuideUtil.ToolThenTarget(targets, item, bin);
         }
 
         public void ResetState(StepEnterMode mode)

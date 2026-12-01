@@ -48,7 +48,10 @@ namespace Ace.Tutorial
         /// 供 WearSequenceHandler 判斷學員是否在穿還沒輪到的物品。
         /// </summary>
         public bool IsAtWearPose =>
-            !isWorn && targetAnchor != null && (!requireHeld || IsHeld()) && MatchAnchor() != null;
+            !isWorn && targetAnchor != null && (!requireHeld || IsHeld()) && !InStorage && MatchAnchor() != null;
+
+        /// <summary>還在器材箱裡（箱子在地上，拿取時手、腳邊錨點都可能已在判定距離內）不算穿戴。</summary>
+        private bool InStorage => StorageBox.AnyContains(transform.position);
 
         private Rigidbody rb;
         private Grabbable grabbable;
@@ -73,6 +76,7 @@ namespace Ace.Tutorial
             if (isWorn || !CanWear) return;
             if (targetAnchor == null) return;
             if (requireHeld && !IsHeld()) return;
+            if (InStorage) return;
 
             Transform anchor = MatchAnchor();
             if (anchor != null)

@@ -37,6 +37,10 @@ namespace Ace.Tutorial
 
         public static InstructionPanel Instance { get; private set; }
 
+        /// <summary>「下一步」按鈕（步驟引導的方向箭頭用）；面板或按鈕隱藏時為 null。</summary>
+        public Transform NextButton =>
+            nextToggle != null && nextToggle.gameObject.activeInHierarchy ? nextToggle.transform : null;
+
         private string _body = "";
         private TMP_Text _nextLabel;
         private string _defaultNextLabel;
